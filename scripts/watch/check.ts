@@ -496,12 +496,9 @@ async function main(): Promise<void> {
   if (apifyToken) {
     const fb = await checkFacebook(apifyToken);
     if (fb.error) {
-      signals.push({
-        source: "facebook",
-        title: "Facebook check failed — check manually",
-        url: FB_PAGE_URL,
-        detail: fb.error,
-      });
+      // Best-effort source: a scrape failure (e.g. credit exhausted) is logged,
+      // not filed as a daily issue. Fallback C means a human checks by hand.
+      console.warn("Facebook check failed —", fb.error);
     } else if (
       fb.lastPostId &&
       state.fbLastPostId &&
