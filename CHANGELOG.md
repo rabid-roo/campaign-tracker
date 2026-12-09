@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to this project, newest first. Entries are grouped by the date they
+landed on `master`.
+
+## 2026-12-09
+
+### Added
+- **Council-source watcher** — a weekday GitHub Actions cron (`.github/workflows/watch.yml`,
+  `scripts/watch/check.ts`, `docs/watch.md`) detects new council meetings/agendas (eScribe),
+  public notices, media releases, and NWP Facebook posts (Apify); flags agendas posted under
+  7 days' notice; and opens one `needs-triage` issue per sweep.
+- **Council votes** — `council_votes` / `council_vote_cast` / `council_vote_promises`
+  (migrations `0012`, `0013`) track how each councillor voted on prior motions, linked to
+  promises. Promise pages show a "Council votes" panel; an explicit `flip` flag marks genuine
+  "voted against, now implementing" cases (kept separate from consistent opposition and
+  reverse flips).
+- **Facebook auto-pull** — the watcher scrapes the public NWP Facebook page and surfaces new
+  posts with their shared link/text in the triage issue.
+
+### Fixed
+- Watcher notices/news check compared raw HTML against a hash (always "changed"); now
+  fingerprints `<main>` content only.
+- Facebook scrape misconfigured (wrong actor slug / missing `resultsLimit` / numeric-ID
+  requirement); corrected to `apify/facebook-posts-scraper` with `resultsLimit: 5`.
+- False "voted against, now implementing" callout on consistent-opposition votes (e.g. Sue
+  Big Oil); introduced the explicit `flip` flag.
+
+### Changed
+- BC NDP tracker hidden (`hidden: true`) — no longer in power; `config.ts`, README and
+  `AGENTS.md` aligned.
+- README: added a "Recent changes" section and documented the watcher + votes pipeline.
+
+### Data
+- Status-research pass: 5 promises → `in_progress` from the Dec 7 budget workshop (3.9%
+  tax-cap motion, 20% consultant cut, CESO phase-in, heritage plan, Be Heard review) and the
+  Nov 30 meeting (Queensborough meetings). "Latest examination" advanced to 2026-12-09.

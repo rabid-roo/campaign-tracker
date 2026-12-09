@@ -58,7 +58,9 @@ Track election campaign promises and whether the elected government is deliverin
 
 ## Docs
 
-- `PLAN.md` — architecture, data model, roadmap
+- `docs/architecture.md` — the canonical data-flow / data-model / pipeline reference
+- `PLAN.md` — project plan and roadmap
 - `docs/status-research.md` — the repeatable status-research workflow
 - `docs/watch.md` — the council-source watcher
+- `CHANGELOG.md` — dated change log
 - `AGENTS.md` — agent guide (scripts, gotchas)
