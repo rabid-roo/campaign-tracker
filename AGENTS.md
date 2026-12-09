@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Track election campaign promises and whether the elected government is delivering on them, backed by cited evidence (agendas, minutes, news). Each promise has a status and a timeline of evidence.
 
-Trackers: **New Westminster Progressives 2026** (`new-west-progressives`), **BC NDP 2024** (`bc-ndp`), BC Conservatives 2026 (`bc-conservatives`, hidden).
+Trackers: **New Westminster Progressives 2026** (`new-west-progressives`), BC NDP 2024 (`bc-ndp`, hidden — no longer in power), BC Conservatives 2026 (`bc-conservatives`, hidden).
 
 ## Stack
 

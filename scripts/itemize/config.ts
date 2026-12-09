@@ -43,7 +43,7 @@ export const PARTIES: Party[] = [
     sourceUrl:
       "https://campaign-tracker-jet-zeta.vercel.app/bcndp-2024-platform.pdf",
     sourceType: "pdf",
-    hidden: false,
+    hidden: true,
   },
   {
     key: "newwest-2026",

@@ -11,7 +11,7 @@ Track election campaign promises and whether the elected government is deliverin
 ## Trackers
 
 - **New Westminster Progressives (2026)** — municipal council + school board platform (~121 promises)
-- **BC NDP (2024)** — provincial "An Action Plan for You" platform
+- **BC NDP (2024)** — provincial "An Action Plan for You" platform (hidden on the site — no longer in power)
 - **BC Conservatives (2026)** — provincial "Stronger BC" (hidden on the site)
 
 ## How it works
