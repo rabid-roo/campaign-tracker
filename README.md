@@ -2,6 +2,12 @@
 
 Track election campaign promises and whether the elected government is delivering on them — with cited evidence (agendas, minutes, news) and a status timeline per promise.
 
+## Recent changes — 2026-12-09
+
+- **Council-source watcher** — a GitHub Actions cron (weekdays ~9am Pacific) detects new council meetings/agendas (eScribe), public notices, media releases, and NWP Facebook posts (Apify), flags agendas posted under 7 days' notice, and opens one `needs-triage` issue per sweep. See `docs/watch.md` + `.github/workflows/watch.yml`.
+- **Council votes** — `council_votes` / `council_vote_cast` / `council_vote_promises` (migrations `0012`, `0013`) record how each councillor voted on prior motions, linked to promises. Promise pages show a "Council votes" panel; an explicit `flip` flag marks genuine "voted against, now implementing" cases (distinct from consistent opposition and reverse flips).
+- **Facebook auto-pull** — the watcher scrapes the public NWP Facebook page (Apify `facebook-posts-scraper`, ~$0.75/mo) and surfaces new posts with their shared link/text in the triage issue.
+
 ## Trackers
 
 - **New Westminster Progressives (2026)** — municipal council + school board platform (~121 promises)
@@ -40,16 +46,19 @@ Track election campaign promises and whether the elected government is deliverin
 | `npm run status:import` | Import status updates to Supabase (dedupes) |
 | `npm run refs:import` | Import references from `data/references/manual.json` |
 | `npm run goals:import` | Import goals |
+| `npm run votes:import` | Import council votes (idempotent upsert) |
 | `npx tsx scripts/tag/100-day-plan.ts` | Tag the NWP 100-day-plan promises |
 
 ## Automation
 
 - **Code** — push to `master` → Vercel auto-deploys production.
 - **Data** — push `data/status/**`, `data/references/**`, or `data/goals/**` → the `import-data` GitHub Action auto-runs the import scripts (idempotent). See `.github/workflows/import-data.yml`.
+- **Watch** — the `watch` GitHub Action runs weekdays (~9am Pacific) and opens a `needs-triage` issue when new council meetings, agendas, notices, news, or NWP Facebook posts appear. See `.github/workflows/watch.yml` + `docs/watch.md`.
 - **Migrations** — manual (SQL editor / `supabase db push`).
 
 ## Docs
 
 - `PLAN.md` — architecture, data model, roadmap
 - `docs/status-research.md` — the repeatable status-research workflow
+- `docs/watch.md` — the council-source watcher
 - `AGENTS.md` — agent guide (scripts, gotchas)
