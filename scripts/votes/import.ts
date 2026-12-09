@@ -12,7 +12,7 @@ const PARTY_SLUG = "new-west-progressives";
 const POSITIONS = new Set(["for", "against", "absent"]);
 
 type Cast = { councillor: string; position: string };
-type VoteLink = { promise: string; relation?: string };
+type VoteLink = { promise: string; relation?: string; flip?: boolean };
 type CouncilVote = {
   meeting_date?: string | null;
   meeting_name?: string | null;
@@ -96,67 +96,58 @@ async function main() {
     return;
   }
 
-  let inserted = 0;
-  let skipped = 0;
+  let votesUpserted = 0;
+  let linksUpserted = 0;
   let failed = 0;
 
   for (const v of votes) {
     const label = v.motion_title;
 
-    // Dedupe on (meeting_date, motion_title) so re-runs are safe.
+    // Find-or-create the vote (dedupe on meeting_date + motion_title), so
+    // re-running reconciles casts and promise links instead of skipping.
+    let voteId: string;
     const { data: existing } = await supabase
       .from("council_votes")
       .select("id")
-      .eq("motion_title", v.motion_title);
-    const dup = (existing ?? []).some((row) => {
-      // meeting_date equality is checked via a second fetch only when needed
-      return true;
-    });
-    if (dup && existing && existing.length > 0) {
-      // Verify the date matches before skipping (same motion could recur).
-      const { data: sameDate } = await supabase
+      .eq("motion_title", v.motion_title)
+      .eq("meeting_date", v.meeting_date ?? null);
+    if (existing && existing.length > 0) {
+      voteId = existing[0].id;
+    } else {
+      const { data: voteRow, error } = await supabase
         .from("council_votes")
+        .insert({
+          meeting_date: v.meeting_date ?? null,
+          meeting_name: v.meeting_name ?? null,
+          motion_title: v.motion_title,
+          agenda_item: v.agenda_item ?? null,
+          outcome: v.outcome ?? null,
+          tally: v.tally ?? null,
+          source_url: v.source_url ?? null,
+          source_label: v.source_label ?? null,
+          notes: v.notes ?? null,
+        })
         .select("id")
-        .eq("motion_title", v.motion_title)
-        .eq("meeting_date", v.meeting_date ?? null);
-      if (sameDate && sameDate.length > 0) {
-        skipped++;
+        .single();
+      if (error || !voteRow) {
+        console.warn(`ERROR "${label}": ${error?.message ?? "no row returned"}`);
+        failed++;
         continue;
       }
+      voteId = voteRow.id;
     }
-
-    const { data: voteRow, error } = await supabase
-      .from("council_votes")
-      .insert({
-        meeting_date: v.meeting_date ?? null,
-        meeting_name: v.meeting_name ?? null,
-        motion_title: v.motion_title,
-        agenda_item: v.agenda_item ?? null,
-        outcome: v.outcome ?? null,
-        tally: v.tally ?? null,
-        source_url: v.source_url ?? null,
-        source_label: v.source_label ?? null,
-        notes: v.notes ?? null,
-      })
-      .select("id")
-      .single();
-    if (error || !voteRow) {
-      console.warn(`ERROR "${label}": ${error?.message ?? "no row returned"}`);
-      failed++;
-      continue;
-    }
-    const voteId = voteRow.id;
 
     for (const c of v.casts ?? []) {
       if (!POSITIONS.has(c.position)) {
         console.warn(`  SKIP cast "${c.councillor}" invalid position "${c.position}"`);
         continue;
       }
-      const { error: castErr } = await supabase.from("council_vote_cast").insert({
-        vote_id: voteId,
-        councillor: c.councillor,
-        position: c.position,
-      });
+      const { error: castErr } = await supabase
+        .from("council_vote_cast")
+        .upsert(
+          { vote_id: voteId, councillor: c.councillor, position: c.position },
+          { onConflict: "vote_id,councillor" },
+        );
       if (castErr) console.warn(`  cast error (${c.councillor}): ${castErr.message}`);
     }
 
@@ -168,18 +159,25 @@ async function main() {
       }
       const { error: linkErr } = await supabase
         .from("council_vote_promises")
-        .insert({
-          vote_id: voteId,
-          promise_id: pid,
-          relation: p.relation ?? null,
-        });
+        .upsert(
+          {
+            vote_id: voteId,
+            promise_id: pid,
+            relation: p.relation ?? null,
+            flip: p.flip ?? false,
+          },
+          { onConflict: "vote_id,promise_id" },
+        );
       if (linkErr) console.warn(`  link error ("${p.promise}"): ${linkErr.message}`);
+      else linksUpserted++;
     }
 
-    inserted++;
+    votesUpserted++;
   }
 
-  console.log(`Done: ${inserted} inserted, ${skipped} skipped, ${failed} failed`);
+  console.log(
+    `Done: ${votesUpserted} votes, ${linksUpserted} links upserted, ${failed} failed`,
+  );
 }
 
 main().catch((err) => {

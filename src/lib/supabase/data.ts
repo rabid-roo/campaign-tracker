@@ -277,6 +277,7 @@ export type CouncilVote = {
   source_label: string | null;
   notes: string | null;
   relation: string | null;
+  flip: boolean;
   casts: { councillor: string; position: string }[];
 };
 
@@ -285,7 +286,7 @@ export const getCouncilVotesForPromise = cache(
     const supabase = createClient();
     const { data: links, error } = await supabase
       .from("council_vote_promises")
-      .select("vote_id, relation")
+      .select("vote_id, relation, flip")
       .eq("promise_id", promiseId);
     if (error || !links?.length) return [];
 
@@ -305,21 +306,28 @@ export const getCouncilVotesForPromise = cache(
     if (votesRes.error) return [];
 
     const votes = (votesRes.data ?? []) as Array<
-      Omit<CouncilVote, "relation" | "casts">
+      Omit<CouncilVote, "relation" | "flip" | "casts">
     >;
     const casts = (castsRes.data ?? []) as Array<{
       vote_id: string;
       councillor: string;
       position: string;
     }>;
-    const relationByVote = new Map<string, string | null>(
-      links.map((l) => [l.vote_id as string, (l.relation as string) ?? null]),
+    const linkByVote = new Map<
+      string,
+      { relation: string | null; flip: boolean }
+    >(
+      links.map((l) => [
+        l.vote_id as string,
+        { relation: (l.relation as string) ?? null, flip: Boolean(l.flip) },
+      ]),
     );
 
     return votes
       .map((v) => ({
         ...v,
-        relation: relationByVote.get(v.id) ?? null,
+        relation: linkByVote.get(v.id)?.relation ?? null,
+        flip: linkByVote.get(v.id)?.flip ?? false,
         casts: casts
           .filter((c) => c.vote_id === v.id)
           .map((c) => ({ councillor: c.councillor, position: c.position })),

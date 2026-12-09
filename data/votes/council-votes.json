@@ -18,13 +18,13 @@
       { "councillor": "Paul Minhas", "position": "against" }
     ],
     "promises": [
-      { "promise": "Recreation facilities: Ryall Park turf field and track", "relation": "line item in the Dec 2025 capital budget they voted against" },
-      { "promise": "Get the waterfront pier rebuild moving", "relation": "line item in the Dec 2025 capital budget they voted against" },
-      { "promise": "Advocate to reduce train whistles", "relation": "line item in the Dec 2025 capital budget they voted against" },
-      { "promise": "Grow a greener New Westminster", "relation": "line item in the Dec 2025 capital budget they voted against" },
-      { "promise": "Pedestrian link: fixed crossing and Q to Q ferry", "relation": "line item in the Dec 2025 capital budget they voted against" },
-      { "promise": "Make our cultural facilities more accessible", "relation": "line item in the Dec 2025 capital budget they voted against" },
-      { "promise": "Make Walking Safer and More Accessible", "relation": "line item in the Dec 2025 capital budget they voted against" }
+      { "promise": "Recreation facilities: Ryall Park turf field and track", "relation": "line item in the Dec 2025 capital budget they voted against", "flip": true },
+      { "promise": "Get the waterfront pier rebuild moving", "relation": "line item in the Dec 2025 capital budget they voted against", "flip": true },
+      { "promise": "Advocate to reduce train whistles", "relation": "line item in the Dec 2025 capital budget they voted against", "flip": true },
+      { "promise": "Grow a greener New Westminster", "relation": "line item in the Dec 2025 capital budget they voted against", "flip": true },
+      { "promise": "Pedestrian link: fixed crossing and Q to Q ferry", "relation": "line item in the Dec 2025 capital budget they voted against", "flip": true },
+      { "promise": "Make our cultural facilities more accessible", "relation": "line item in the Dec 2025 capital budget they voted against", "flip": true },
+      { "promise": "Make Walking Safer and More Accessible", "relation": "line item in the Dec 2025 capital budget they voted against", "flip": true }
     ]
   },
   {

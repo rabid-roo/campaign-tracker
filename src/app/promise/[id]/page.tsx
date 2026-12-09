@@ -348,7 +348,7 @@ export default async function PromisePage({
                       /Fontaine|Minhas/.test(c.councillor),
                   );
                   const flip =
-                    nwpAgainst.length > 0 &&
+                    v.flip &&
                     ["in_progress", "partially_complete", "completed"].includes(
                       promise.current_status,
                     );
