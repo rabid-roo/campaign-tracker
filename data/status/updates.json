@@ -1294,5 +1294,50 @@
     "evidence_url": "https://dailyhive.com/vancouver/new-westminster-mayor-daniel-fontaine-inaugural-speech",
     "evidence_source": "Daily Hive, 2026-11-04 (Fontaine inaugural speech, Nov 2)",
     "dated_on": "2026-11-02"
+  },
+  {
+    "party": "new-west-progressives",
+    "promise": "Deliver a Heritage Plan in 18 Months",
+    "status": "in_progress",
+    "summary": "Dec 7 budget motion directed staff to develop a 'comprehensive heritage plan' as one of 12 budget tools — a direction, not a delivered plan; the 18-month clock is now running.",
+    "evidence_url": "https://pentictonherald.ca/spare_news/article_9e068130-1ab7-542e-a029-40b7c36e8cf2.html",
+    "evidence_source": "Freshet News (LJI), 2026-12-08 (Dec 7 budget workshop)",
+    "dated_on": "2026-12-07"
+  },
+  {
+    "party": "new-west-progressives",
+    "promise": "Review the Be Heard engagement system within 100 days",
+    "status": "in_progress",
+    "summary": "Dec 7 budget motion directed an 'independent review' of the Be Heard public-engagement system as one of 12 budget tools — the review is directed, not yet delivered.",
+    "evidence_url": "https://pentictonherald.ca/spare_news/article_9e068130-1ab7-542e-a029-40b7c36e8cf2.html",
+    "evidence_source": "Freshet News (LJI), 2026-12-08 (Dec 7 budget workshop)",
+    "dated_on": "2026-12-07"
+  },
+  {
+    "party": "new-west-progressives",
+    "promise": "Reduce External Consultant Spending",
+    "status": "in_progress",
+    "summary": "Dec 7 (6-1) escalated the 2027 consultant cut to 20% (from the 10% passed Nov 6) as one of 12 budget tools — a directed target, not an enacted reduction.",
+    "evidence_url": "https://pentictonherald.ca/spare_news/article_9e068130-1ab7-542e-a029-40b7c36e8cf2.html",
+    "evidence_source": "Freshet News (LJI), 2026-12-08 (Dec 7 budget workshop)",
+    "dated_on": "2026-12-07"
+  },
+  {
+    "party": "new-west-progressives",
+    "promise": "Place at least 12 new Community Enforcement and Safety Officers",
+    "status": "in_progress",
+    "summary": "Dec 7 (6-1) phased the 12 CESO hires to begin no earlier than Q3 2027 (from the Nov 6 direction to hire into the 2027 budget) — deployment pushed back; none hired.",
+    "evidence_url": "https://pentictonherald.ca/spare_news/article_9e068130-1ab7-542e-a029-40b7c36e8cf2.html",
+    "evidence_source": "Freshet News (LJI), 2026-12-08 (Dec 7 budget workshop)",
+    "dated_on": "2026-12-07"
+  },
+  {
+    "party": "new-west-progressives",
+    "promise": "Local voice: town halls and council meetings in the community",
+    "status": "in_progress",
+    "summary": "Nov 30: the 2027 meeting schedule sets two council meetings (Apr 5, Sep 13) at the Queensborough Community Centre — meetings moved into the community; town halls still unannounced.",
+    "evidence_url": "https://freshetnews.ca/new-westminster-councillor-advocates-for-open-budget-workshops",
+    "evidence_source": "Freshet News (LJI), 2026-12-06 (Nov 30 meeting)",
+    "dated_on": "2026-11-30"
   }
 ]
