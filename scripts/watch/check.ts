@@ -229,11 +229,12 @@ async function fetchEscribeMeetings(): Promise<EscribeMeeting[]> {
 
 /**
  * Best-effort Apify scrape of the NWP public Facebook page. Returns the latest
- * post id (or null) and any error. Any failure degrades to "check manually".
+ * post (id + url + shared link + text) and any error. Any failure degrades to
+ * "check manually".
  */
 async function checkFacebook(token: string): Promise<{
-  lastPostId: string | null;
   error: string | null;
+  post: { id: string; url: string; link: string | null; text: string | null } | null;
 }> {
   try {
     // Start a run.
@@ -249,14 +250,14 @@ async function checkFacebook(token: string): Promise<{
       },
     );
     if (!startRes.ok) {
-      return { lastPostId: null, error: `Apify start HTTP ${startRes.status}` };
+      return { error: `Apify start HTTP ${startRes.status}`, post: null };
     }
     const start = (await startRes.json()) as {
       data?: { id?: string; status?: string };
     };
     const runId = start.data?.id;
     if (!runId) {
-      return { lastPostId: null, error: "Apify: no run id returned" };
+      return { error: "Apify: no run id returned", post: null };
     }
 
     // Poll for completion (bounded).
@@ -275,7 +276,7 @@ async function checkFacebook(token: string): Promise<{
       await sleep(5000);
     }
     if (status !== "SUCCEEDED") {
-      return { lastPostId: null, error: `Apify run ended as ${status}` };
+      return { error: `Apify run ended as ${status}`, post: null };
     }
 
     const itemsRes = await fetch(
@@ -283,7 +284,7 @@ async function checkFacebook(token: string): Promise<{
     );
     const items = (await itemsRes.json()) as Array<Record<string, unknown>>;
     // Posts are not returned in chronological order — take the newest by unix
-    // timestamp, and use its postId as the dedup key.
+    // timestamp. postId is the dedup key; link/text make the flag actionable.
     let latest: Record<string, unknown> | null = null;
     let latestTs = 0;
     for (const it of items) {
@@ -293,10 +294,19 @@ async function checkFacebook(token: string): Promise<{
         latest = it;
       }
     }
-    const lastPostId = latest ? String(latest.postId ?? "") || null : null;
-    return { lastPostId, error: null };
+    const id = latest ? String(latest.postId ?? "") : "";
+    if (!latest || !id) return { error: "no post id in result", post: null };
+    return {
+      error: null,
+      post: {
+        id,
+        url: (typeof latest.url === "string" && latest.url) || FB_PAGE_URL,
+        link: typeof latest.link === "string" && latest.link ? latest.link : null,
+        text: typeof latest.text === "string" && latest.text ? latest.text : null,
+      },
+    };
   } catch (e) {
-    return { lastPostId: null, error: String(e) };
+    return { error: String(e), post: null };
   }
 }
 
@@ -499,19 +509,24 @@ async function main(): Promise<void> {
       // Best-effort source: a scrape failure (e.g. credit exhausted) is logged,
       // not filed as a daily issue. Fallback C means a human checks by hand.
       console.warn("Facebook check failed —", fb.error);
-    } else if (
-      fb.lastPostId &&
-      state.fbLastPostId &&
-      fb.lastPostId !== state.fbLastPostId
-    ) {
-      signals.push({
-        source: "facebook",
-        title: "New NWP Facebook post",
-        url: FB_PAGE_URL,
-        detail: `latest post id ${fb.lastPostId}`,
-      });
+    } else if (fb.post) {
+      if (state.fbLastPostId && fb.post.id !== state.fbLastPostId) {
+        const text = fb.post.text?.trim();
+        const detail = [
+          text ? text.slice(0, 200) : null,
+          fb.post.link ? `links to ${fb.post.link}` : null,
+        ]
+          .filter(Boolean)
+          .join(" — ");
+        signals.push({
+          source: "facebook",
+          title: "New NWP Facebook post",
+          url: fb.post.url,
+          detail: detail || undefined,
+        });
+      }
+      state.fbLastPostId = fb.post.id;
     }
-    if (fb.lastPostId) state.fbLastPostId = fb.lastPostId;
   } else {
     // No token: skip Facebook rather than re-filing a "check manually" signal
     // every sweep. Fallback C means a human adds Facebook signals by hand.

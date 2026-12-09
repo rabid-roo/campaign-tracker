@@ -1,11 +1,4 @@
 {
   "sweepDate": "2026-12-09",
-  "signals": [
-    {
-      "source": "facebook",
-      "title": "Facebook check failed — check manually",
-      "url": "https://www.facebook.com/nwprogress",
-      "detail": "Apify start HTTP 403"
-    }
-  ]
+  "signals": []
 }
