@@ -53,6 +53,7 @@ Semantics: `in_progress` = action actually began (motion passed / staff directed
 
 - **Code** — push to `master` → Vercel auto-deploys production (`campaign-tracker-jet-zeta.vercel.app`). No manual deploy step.
 - **Data** — push changes to `data/status/**`, `data/references/**`, or `data/goals/**` → the `import-data` GitHub Action auto-runs `status:import` + `refs:import` + `goals:import`. So you normally just commit + push the data file; you don't need to run the import scripts by hand. (`status:import`/`refs:import`/`goals:import` are idempotent, so the CI re-runs are safe.)
+- **Watch** — the `watch` GitHub Action runs weekdays (~9am Pacific) and opens a `needs-triage` issue when new council meetings, agendas, notices, news, or NWP Facebook posts appear. See `docs/watch.md`. Add the optional `APIFY_API_TOKEN` secret to enable Facebook auto-pull (otherwise it degrades to "check manually").
 - **Migrations** — manual (SQL editor / `supabase db push`). See the `apply-migration` skill.
 
 ## Gotchas

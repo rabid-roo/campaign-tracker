@@ -7,6 +7,7 @@ import TagBadge from "@/components/tag-badge";
 import VoteButtons from "@/components/vote-buttons";
 import {
   getCategories,
+  getCouncilVotesForPromise,
   getGoals,
   getPromiseById,
   getPromisesByParty,
@@ -89,13 +90,14 @@ export default async function PromisePage({
   if (!detail) notFound();
 
   const { promise, party, category, updates } = detail;
-  const [voteScore, references, goals, partyPromises, categories] =
+  const [voteScore, references, goals, partyPromises, categories, councilVotes] =
     await Promise.all([
       getVoteScore(id),
       getReferences(id),
       getGoals(id),
       getPromisesByParty(party.id),
       getCategories(),
+      getCouncilVotesForPromise(id),
     ]);
   // The same register numbering the party page prints, never a UUID slice.
   const finding = String(
@@ -333,6 +335,65 @@ export default async function PromisePage({
               </ol>
             )}
           </section>
+
+          {/* Council votes */}
+          {councilVotes.length > 0 && (
+            <section className="mt-12">
+              <SectionLabel>Council votes</SectionLabel>
+              <ul className="mt-2">
+                {councilVotes.map((v) => {
+                  const nwpAgainst = v.casts.filter(
+                    (c) =>
+                      c.position === "against" &&
+                      /Fontaine|Minhas/.test(c.councillor),
+                  );
+                  const flip =
+                    nwpAgainst.length > 0 &&
+                    ["in_progress", "partially_complete", "completed"].includes(
+                      promise.current_status,
+                    );
+                  return (
+                    <li key={v.id} className="border-t border-rule py-4">
+                      <p className="refnum text-[0.8rem] text-muted">
+                        {formatDate(v.meeting_date)}
+                        {v.meeting_name ? ` · ${v.meeting_name}` : ""}
+                      </p>
+                      <p className="reading mt-1 text-[1.0625rem] leading-relaxed">
+                        <span className="font-medium">{v.motion_title}</span>
+                        {v.outcome ? ` — ${v.outcome}` : ""}
+                        {v.tally ? ` (${v.tally})` : ""}
+                      </p>
+                      {flip && (
+                        <p className="mt-2 font-sans text-[0.85rem] font-semibold tracking-[0.02em]">
+                          ⚠️ Voted against by{" "}
+                          {nwpAgainst.map((c) => c.councillor).join(", ")} — now{" "}
+                          {promise.current_status === "completed"
+                            ? "delivered"
+                            : "being implemented"}
+                          .
+                        </p>
+                      )}
+                      {v.casts.length > 0 && (
+                        <p className="mt-1 text-[0.9rem] text-muted">
+                          {v.casts
+                            .map((c) => `${c.councillor}: ${c.position}`)
+                            .join(" · ")}
+                        </p>
+                      )}
+                      {v.notes && (
+                        <p className="mt-1 text-[0.9rem] text-muted">{v.notes}</p>
+                      )}
+                      {v.source_url && (
+                        <div className="mt-2">
+                          <SourceLink href={v.source_url}>Open source</SourceLink>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           {/* Measures */}
           {(goals.length > 0 || promise.metric) && (

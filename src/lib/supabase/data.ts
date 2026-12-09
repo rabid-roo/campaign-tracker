@@ -264,3 +264,68 @@ export const getGoals = cache(async (promiseId: string): Promise<Goal[]> => {
   if (error) return [];
   return (data as Goal[]) ?? [];
 });
+
+export type CouncilVote = {
+  id: string;
+  meeting_date: string | null;
+  meeting_name: string | null;
+  motion_title: string;
+  agenda_item: string | null;
+  outcome: string | null;
+  tally: string | null;
+  source_url: string | null;
+  source_label: string | null;
+  notes: string | null;
+  relation: string | null;
+  casts: { councillor: string; position: string }[];
+};
+
+export const getCouncilVotesForPromise = cache(
+  async (promiseId: string): Promise<CouncilVote[]> => {
+    const supabase = createClient();
+    const { data: links, error } = await supabase
+      .from("council_vote_promises")
+      .select("vote_id, relation")
+      .eq("promise_id", promiseId);
+    if (error || !links?.length) return [];
+
+    const voteIds = links.map((l) => l.vote_id as string);
+    const [votesRes, castsRes] = await Promise.all([
+      supabase
+        .from("council_votes")
+        .select(
+          "id, meeting_date, meeting_name, motion_title, agenda_item, outcome, tally, source_url, source_label, notes",
+        )
+        .in("id", voteIds),
+      supabase
+        .from("council_vote_cast")
+        .select("vote_id, councillor, position")
+        .in("vote_id", voteIds),
+    ]);
+    if (votesRes.error) return [];
+
+    const votes = (votesRes.data ?? []) as Array<
+      Omit<CouncilVote, "relation" | "casts">
+    >;
+    const casts = (castsRes.data ?? []) as Array<{
+      vote_id: string;
+      councillor: string;
+      position: string;
+    }>;
+    const relationByVote = new Map<string, string | null>(
+      links.map((l) => [l.vote_id as string, (l.relation as string) ?? null]),
+    );
+
+    return votes
+      .map((v) => ({
+        ...v,
+        relation: relationByVote.get(v.id) ?? null,
+        casts: casts
+          .filter((c) => c.vote_id === v.id)
+          .map((c) => ({ councillor: c.councillor, position: c.position })),
+      }))
+      .sort((a, b) =>
+        (b.meeting_date ?? "").localeCompare(a.meeting_date ?? ""),
+      );
+  },
+);

@@ -1,0 +1,37 @@
+{
+  "meetings": {
+    "d81184dd-486d-4276-99f5-a092bead9aac": {
+      "name": "Council Meeting",
+      "date": "2026-12-14",
+      "hasAgenda": true,
+      "agendaDocIds": [
+        26940,
+        26941
+      ],
+      "firstSeen": "2026-12-09"
+    },
+    "d2a17beb-77a3-40ae-8966-fd25639998be": {
+      "name": "Finance and Budget Accountability Standing Committee",
+      "date": "2026-12-10",
+      "hasAgenda": true,
+      "agendaDocIds": [
+        26909,
+        26910
+      ],
+      "firstSeen": "2026-12-09"
+    },
+    "ba5cb0d4-ed01-48dc-b4e1-fe8febcd32ab": {
+      "name": "Notice of Closure",
+      "date": "2026-12-14",
+      "hasAgenda": false,
+      "agendaDocIds": [
+        26942
+      ],
+      "firstSeen": "2026-12-09"
+    }
+  },
+  "noticeHash": "93d66499bd67699b03baeede1c57bcdc60eda5b87da2a5a4ca602ff724c9083b",
+  "newsHash": "9dae5c9f7a127a06804b6bdbc6328ccf0f50e087e682fa5b361029d55e9e080c",
+  "fbLastPostId": "1464879772482275",
+  "checkedAt": "2026-12-09"
+}

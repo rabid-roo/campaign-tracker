@@ -1,0 +1,111 @@
+[
+  {
+    "meeting_date": "2025-12-15",
+    "meeting_name": null,
+    "motion_title": "2026 capital budget and funding strategy",
+    "outcome": "carried",
+    "tally": "5-2",
+    "source_url": "https://www.freshetnews.ca/new-westminster-endorses-161-4-million-capital-budget-and-funding-strategy/",
+    "source_label": "Freshet News, 2025-12-16",
+    "notes": "Fontaine and Minhas voted against the 492-line capital budget; the Community First majority (incl. Henderson) voted for it. Its line items map directly onto NWP platform promises.",
+    "casts": [
+      { "councillor": "Patrick Johnstone", "position": "for" },
+      { "councillor": "Jaimie McEvoy", "position": "for" },
+      { "councillor": "Nadine Nakagawa", "position": "for" },
+      { "councillor": "Tasha Henderson", "position": "for" },
+      { "councillor": "Ruby Campbell", "position": "for" },
+      { "councillor": "Daniel Fontaine", "position": "against" },
+      { "councillor": "Paul Minhas", "position": "against" }
+    ],
+    "promises": [
+      { "promise": "Recreation facilities: Ryall Park turf field and track", "relation": "line item in the Dec 2025 capital budget they voted against" },
+      { "promise": "Get the waterfront pier rebuild moving", "relation": "line item in the Dec 2025 capital budget they voted against" },
+      { "promise": "Advocate to reduce train whistles", "relation": "line item in the Dec 2025 capital budget they voted against" },
+      { "promise": "Grow a greener New Westminster", "relation": "line item in the Dec 2025 capital budget they voted against" },
+      { "promise": "Pedestrian link: fixed crossing and Q to Q ferry", "relation": "line item in the Dec 2025 capital budget they voted against" },
+      { "promise": "Make our cultural facilities more accessible", "relation": "line item in the Dec 2025 capital budget they voted against" },
+      { "promise": "Make Walking Safer and More Accessible", "relation": "line item in the Dec 2025 capital budget they voted against" }
+    ]
+  },
+  {
+    "meeting_date": "2024-10-07",
+    "meeting_name": null,
+    "motion_title": "Join the Sue Big Oil class action (staff report + 2025 budget)",
+    "outcome": "carried",
+    "tally": "4-2",
+    "source_url": "https://www.vancouverisawesome.com/new-west-record-archive/news/new-west-city-council-supports-sue-big-oil-class-action-lawsuit-motion-9638843",
+    "source_label": "New West Record / Vancouver Is Awesome, 2024-10",
+    "notes": "Henderson motion. Fontaine and Minhas opposed. McEvoy absent.",
+    "casts": [
+      { "councillor": "Tasha Henderson", "position": "for" },
+      { "councillor": "Patrick Johnstone", "position": "for" },
+      { "councillor": "Ruby Campbell", "position": "for" },
+      { "councillor": "Nadine Nakagawa", "position": "for" },
+      { "councillor": "Daniel Fontaine", "position": "against" },
+      { "councillor": "Paul Minhas", "position": "against" },
+      { "councillor": "Jaimie McEvoy", "position": "absent" }
+    ],
+    "promises": [
+      { "promise": "Cancel the 'Sue Big Oil' Initiative", "relation": "opposed joining; platform now cancels it" }
+    ]
+  },
+  {
+    "meeting_date": "2025-12-08",
+    "meeting_name": "Budget workshop",
+    "motion_title": "Strip ~$80k Sue Big Oil funding (Fontaine motion)",
+    "outcome": "defeated",
+    "tally": "3-2",
+    "source_url": "https://www.freshetnews.ca/sue-big-oil-funds-remain-in-new-westminsters-budget/",
+    "source_label": "Freshet News, 2025-12",
+    "notes": "Fontaine's motion to strip ~$80k defeated. McEvoy and Nakagawa absent. Consistent opposition, not a flip.",
+    "casts": [
+      { "councillor": "Daniel Fontaine", "position": "for" },
+      { "councillor": "Paul Minhas", "position": "for" },
+      { "councillor": "Patrick Johnstone", "position": "against" },
+      { "councillor": "Ruby Campbell", "position": "against" },
+      { "councillor": "Tasha Henderson", "position": "against" },
+      { "councillor": "Jaimie McEvoy", "position": "absent" },
+      { "councillor": "Nadine Nakagawa", "position": "absent" }
+    ],
+    "promises": [
+      { "promise": "Cancel the 'Sue Big Oil' Initiative", "relation": "consistent opposition — tried to strip funding" }
+    ]
+  },
+  {
+    "meeting_date": "2026-10-05",
+    "meeting_name": null,
+    "motion_title": "Adopt the Climate Change Adaptation & Resilience Plan (CCARP)",
+    "outcome": "carried",
+    "tally": "unanimous",
+    "source_url": "https://www.freshetnews.ca/new-westminster-to-track-its-successes-and-challenges-on-tackling-climate-action/",
+    "source_label": "Freshet News, 2026-10",
+    "notes": "Adopted unanimously, including Fontaine, Minhas, and Henderson. The Nov 6, 2026 levy elimination then removed the funding that implements it — Henderson voted to keep the funding.",
+    "casts": [
+      { "councillor": "Daniel Fontaine", "position": "for" },
+      { "councillor": "Paul Minhas", "position": "for" },
+      { "councillor": "Tasha Henderson", "position": "for" }
+    ],
+    "promises": [
+      { "promise": "Protect our community from climate change", "relation": "supported the plan, then defunded its implementation" }
+    ]
+  },
+  {
+    "meeting_date": "2026-11-06",
+    "meeting_name": "Special Council Meeting",
+    "motion_title": "Eliminate the 3.5% climate action levy",
+    "outcome": "carried",
+    "tally": "6-1",
+    "source_url": "https://www.freshetnews.ca/new-westminster-eliminates-3-5-per-cent-property-tax-levy-starting-jan-1-2027/",
+    "source_label": "Freshet News, 2026-11-08",
+    "notes": "Effective Jan 1, 2027; removes ~$2M/yr of climate funding with no stated replacement. Henderson the lone 'no'.",
+    "casts": [
+      { "councillor": "Daniel Fontaine", "position": "for" },
+      { "councillor": "Paul Minhas", "position": "for" },
+      { "councillor": "Tasha Henderson", "position": "against" }
+    ],
+    "promises": [
+      { "promise": "Eliminate the Electricity Surtax", "relation": "implemented (passed 6-1)" },
+      { "promise": "Protect our community from climate change", "relation": "defunded the plan's implementation" }
+    ]
+  }
+]
