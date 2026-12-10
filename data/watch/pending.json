@@ -1,4 +1,10 @@
 {
-  "sweepDate": "2026-12-09",
-  "signals": []
+  "sweepDate": "2026-12-10",
+  "signals": [
+    {
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/nwprogress/posts/pfbid02wwsV4jXgn3z9PAqdUXuLx3ikqRBuuxkQTmnjrPEsLUtqVDzebHbCcjVMVmWyBdDcl"
+    }
+  ]
 }
