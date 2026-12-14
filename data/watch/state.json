@@ -5,23 +5,42 @@
       "date": "2026-12-14",
       "hasAgenda": true,
       "agendaDocIds": [
-        26940,
-        26941
+        27029,
+        27030
       ],
       "firstSeen": "2026-12-09"
     },
     "ba5cb0d4-ed01-48dc-b4e1-fe8febcd32ab": {
       "name": "Notice of Closure",
       "date": "2026-12-14",
-      "hasAgenda": false,
+      "hasAgenda": true,
       "agendaDocIds": [
-        26942
+        26960
       ],
       "firstSeen": "2026-12-09"
+    },
+    "556c0697-b69c-409f-8d17-057bedb7c18d": {
+      "name": "Notice of Closure - Utility Commission",
+      "date": "2026-12-17",
+      "hasAgenda": true,
+      "agendaDocIds": [
+        26958
+      ],
+      "firstSeen": "2026-12-14"
+    },
+    "16e0c7e1-a40b-4797-957c-13da15ff48fa": {
+      "name": "Utility Commission",
+      "date": "2026-12-17",
+      "hasAgenda": true,
+      "agendaDocIds": [
+        26955,
+        26956
+      ],
+      "firstSeen": "2026-12-14"
     }
   },
   "noticeHash": "93d66499bd67699b03baeede1c57bcdc60eda5b87da2a5a4ca602ff724c9083b",
   "newsHash": "9dae5c9f7a127a06804b6bdbc6328ccf0f50e087e682fa5b361029d55e9e080c",
-  "fbLastPostId": "1467479678888951",
-  "checkedAt": "2026-12-11"
+  "fbLastPostId": "1470598391910413",
+  "checkedAt": "2026-12-14"
 }
