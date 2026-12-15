@@ -9,10 +9,15 @@ landed on `master`.
 - **Automated Facebook triage** — the watcher filters NWP Facebook posts for relevance
   (off-Facebook link or council-business keywords) so photo-op / celebration posts don't
   clutter the triage issue.
+- **Mayor's page** — the watcher now scrapes the "NW Mayor Daniel Fontaine" page
+  (`facebook.com/100087730173616`) alongside the NWP page, since official mayor's-office
+  updates moved there.
 - **Daily schedule** — the watcher cron now runs every day (was weekdays), so weekend
   council/party activity isn't missed.
 
 ### Changed
+- Facebook fetching now uses a date window (`onlyPostsNewerThan`) back to the last grab,
+  instead of a fixed post count, so nothing is missed between sweeps.
 - Facebook dedup switched from a single latest post id to a timestamp watermark, so every
   new post in a sweep is checked for relevance (not just the newest one).
 

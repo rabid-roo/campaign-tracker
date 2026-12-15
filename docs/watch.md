@@ -28,7 +28,7 @@ Triage the issue with `status-research` (match each signal to a promise, then
 | Short-notice agendas | agenda first observed < 7 calendar days before meeting | yes (date math) |
 | Public notices | HTML fingerprint diff | partial |
 | Media releases | HTML fingerprint diff | partial |
-| NWP Facebook | Apify `facebook-page-posts-scraper` (best-effort, relevance-filtered) | partial |
+| NWP + Mayor Facebook | Apify `facebook-page-posts-scraper` (both pages, relevance-filtered) | partial |
 
 ## Facebook relevance filter
 
@@ -39,6 +39,10 @@ bylaw, committee, transit, housing, etc.). Photo-ops and celebrations — choir
 visits, holiday food drives, "follow our new page" posts — are skipped so the
 triage issue isn't noise. The word list lives in `RELEVANT_POST_RE` in
 `scripts/watch/check.ts`; tune it there.
+
+Both the NWP page and the Mayor's page (`facebook.com/100087730173616`) are
+scraped, and posts are fetched from the last grab forward — a date window
+(`onlyPostsNewerThan`), not a fixed count — so nothing is missed between sweeps.
 
 ## Transparency flag
 

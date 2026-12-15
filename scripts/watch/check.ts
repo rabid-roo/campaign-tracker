@@ -11,7 +11,7 @@
  *  - Council meetings + agendas   (eScribe JSON endpoint)
  *  - Public notices page          (HTML fingerprint)
  *  - Media releases page          (HTML fingerprint)
- *  - NWP Facebook page            (Apify, best-effort; falls back to "check manually")
+ *  - NWP + Mayor Facebook pages   (Apify, best-effort; falls back to "check manually")
  *
  * Transparency check: NWP's own platform promise is to publish agendas at least
  * 7 calendar days before a meeting. When an agenda is first observed fewer than
@@ -47,7 +47,14 @@ const ESCRIBE_CALENDAR =
 const NOTICES_URL =
   "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices";
 const NEWS_URL = "https://www.newwestcity.ca/city-hall/news/media-releases";
-const FB_PAGE_URL = "https://www.facebook.com/nwprogress";
+// Facebook pages the watcher scrapes. Official mayor's-office updates moved to a
+// separate "Mayor of New Westminster" page in Dec 2026, so both are watched.
+const FB_PAGE_URLS = [
+  "https://www.facebook.com/nwprogress",
+  // NW Mayor Daniel Fontaine — official mayor's-office page (updates moved here
+  // from the NWP page in Dec 2026).
+  "https://www.facebook.com/100087730173616",
+];
 // apify/facebook-posts-scraper — the REST API wants the numeric id, not the slug.
 const APIFY_ACTOR_ID = "KoJrdxJCTtpon81KY";
 
@@ -247,7 +254,10 @@ async function fetchEscribeMeetings(): Promise<EscribeMeeting[]> {
  * posts (id + url + shared link + text + timestamp) and any error. Any failure
  * degrades to "check manually".
  */
-async function checkFacebook(token: string): Promise<{
+async function checkFacebook(
+  token: string,
+  since: string,
+): Promise<{
   error: string | null;
   posts: Array<{
     id: string;
@@ -265,8 +275,8 @@ async function checkFacebook(token: string): Promise<{
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          startUrls: [{ url: FB_PAGE_URL }],
-          resultsLimit: 10,
+          startUrls: FB_PAGE_URLS.map((url) => ({ url })),
+          onlyPostsNewerThan: since,
         }),
       },
     );
@@ -311,7 +321,7 @@ async function checkFacebook(token: string): Promise<{
         return {
           id,
           timestamp,
-          url: (typeof it.url === "string" && it.url) || FB_PAGE_URL,
+          url: (typeof it.url === "string" && it.url) || FB_PAGE_URLS[0],
           link: typeof it.link === "string" && it.link ? it.link : null,
           text: typeof it.text === "string" && it.text ? it.text : null,
         };
@@ -517,7 +527,13 @@ async function main(): Promise<void> {
   const apifyToken =
     process.env.APIFY_API_TOKEN || process.env.APIFY_API_KEY || "";
   if (apifyToken) {
-    const fb = await checkFacebook(apifyToken);
+    // Fetch posts newer than the last grab, with a small overlap buffer so we
+    // don't miss anything at the boundary (the `timestamp > lastSeen` check
+    // below dedupes). First run grabs the last 7 days.
+    const since = state.fbLastPostTime
+      ? new Date((state.fbLastPostTime - 3600) * 1000).toISOString()
+      : "7 days";
+    const fb = await checkFacebook(apifyToken, since);
     if (fb.error) {
       // Best-effort source: a scrape failure (e.g. credit exhausted) is logged,
       // not filed as a daily issue. Fallback C means a human checks by hand.
