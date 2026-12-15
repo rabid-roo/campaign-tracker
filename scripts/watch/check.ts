@@ -581,7 +581,12 @@ async function main(): Promise<void> {
     return;
   }
 
-  const title = `New council-source signals — ${todayIso()}`;
+  // Include the time so two sweeps on the same day (e.g. a manual dispatch on
+  // top of the scheduled run) don't collide on the issue title and drop one's
+  // signals.
+  const title = `New council-source signals — ${todayIso()} ${new Date()
+    .toISOString()
+    .slice(11, 16)}Z`;
   console.log(`\n${signals.length} new signal(s):\n`);
   for (const s of signals) {
     console.log(`  [${s.source}] ${s.title}`);
