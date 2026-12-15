@@ -81,6 +81,65 @@ function isRelevantPost(post: { text: string | null; link: string | null }): boo
   return RELEVANT_POST_RE.test(post.text?.trim() ?? "");
 }
 
+// --- Facebook post dedup ----------------------------------------------------
+// The Mayor's page reposts the NWP page's announcements (often with small wording
+// tweaks like "Fontaine's … he" -> "my … I"), so near-identical posts collapse
+// into one signal.
+
+const STOPWORDS = new Set([
+  "the", "and", "for", "with", "that", "this", "was", "were", "have", "has",
+  "been", "from", "their", "they", "you", "your", "our", "out", "are", "but",
+  "not", "all", "its", "his", "her", "about", "into", "over", "after", "before",
+  "more", "most", "some", "such", "than", "then", "there", "these", "those",
+  "what", "when", "where", "which", "who", "will", "would", "can", "could",
+  "should", "may", "might", "also", "just", "very", "much", "now", "them",
+  "being", "been", "did", "does", "doing", "my", "he", "she", "it", "we",
+  "me", "him", "us", "a", "an", "to", "of", "in", "on",
+]);
+
+function normalizedPostText(text: string | null): string {
+  return (text ?? "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function postWordSet(text: string): Set<string> {
+  return new Set(text.split(" ").filter((w) => w.length > 2 && !STOPWORDS.has(w)));
+}
+
+/** Jaccard similarity of two posts' stopword-stripped word sets (0..1). */
+function postSimilarity(a: string, b: string): number {
+  const sa = postWordSet(a);
+  const sb = postWordSet(b);
+  if (sa.size === 0 || sb.size === 0) return 0;
+  let common = 0;
+  for (const w of sa) if (sb.has(w)) common++;
+  return common / (sa.size + sb.size - common);
+}
+
+function isDuplicatePost(
+  a: { text: string | null; link: string | null },
+  b: { text: string | null; link: string | null },
+): boolean {
+  if (a.link && b.link && a.link === b.link) return true;
+  const ta = normalizedPostText(a.text);
+  const tb = normalizedPostText(b.text);
+  return Boolean(ta && tb && postSimilarity(ta, tb) >= 0.6);
+}
+
+function dedupePosts<T extends { text: string | null; link: string | null }>(
+  posts: T[],
+): T[] {
+  const kept: T[] = [];
+  for (const p of posts) {
+    if (kept.some((k) => isDuplicatePost(p, k))) continue;
+    kept.push(p);
+  }
+  return kept;
+}
+
 type MeetingState = {
   name: string;
   date: string; // YYYY-MM-DD
@@ -548,8 +607,10 @@ async function main(): Promise<void> {
       const fresh = fb.posts
         .filter((p) => p.timestamp > lastSeen)
         .sort((a, b) => b.timestamp - a.timestamp);
-      for (const p of fresh) {
-        if (!isRelevantPost(p)) continue;
+      // Collapse near-identical posts (the Mayor's page reposts the NWP page's
+      // announcements) before flagging.
+      const relevant = dedupePosts(fresh.filter((p) => isRelevantPost(p)));
+      for (const p of relevant) {
         const text = p.text?.trim();
         const detail = [
           text ? text.slice(0, 200) : null,
