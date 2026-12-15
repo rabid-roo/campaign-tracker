@@ -8,7 +8,7 @@ posts.
 ## Loop
 
 ```
-schedule (weekdays ~9am Pacific)
+schedule (daily ~9am Pacific)
   -> scripts/watch/check.ts
      -> diff vs data/watch/state.json
      -> write data/watch/pending.json (machine-readable)
@@ -28,7 +28,17 @@ Triage the issue with `status-research` (match each signal to a promise, then
 | Short-notice agendas | agenda first observed < 7 calendar days before meeting | yes (date math) |
 | Public notices | HTML fingerprint diff | partial |
 | Media releases | HTML fingerprint diff | partial |
-| NWP Facebook | Apify `facebook-page-posts-scraper` (best-effort) | partial |
+| NWP Facebook | Apify `facebook-page-posts-scraper` (best-effort, relevance-filtered) | partial |
+
+## Facebook relevance filter
+
+Facebook posts are triaged only if they look like council business: a post is
+filed when it links to an **off-Facebook** URL, or its text mentions an
+unambiguous governance/action word (budget, tax, motion, vote, council, agenda,
+bylaw, committee, transit, housing, etc.). Photo-ops and celebrations — choir
+visits, holiday food drives, "follow our new page" posts — are skipped so the
+triage issue isn't noise. The word list lives in `RELEVANT_POST_RE` in
+`scripts/watch/check.ts`; tune it there.
 
 ## Transparency flag
 

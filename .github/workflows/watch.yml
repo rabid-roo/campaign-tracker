@@ -2,8 +2,8 @@ name: Watch council sources
 
 on:
   schedule:
-    # Weekdays at 17:00 UTC (~9am Pacific in winter, ~10am in summer).
-    - cron: "0 17 * * 1-5"
+    # Every day at 17:00 UTC (~9am Pacific in winter, ~10am in summer).
+    - cron: "0 17 * * *"
   workflow_dispatch: {}
 
 permissions:

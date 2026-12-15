@@ -3,6 +3,19 @@
 All notable changes to this project, newest first. Entries are grouped by the date they
 landed on `master`.
 
+## 2026-12-14
+
+### Added
+- **Automated Facebook triage** — the watcher filters NWP Facebook posts for relevance
+  (off-Facebook link or council-business keywords) so photo-op / celebration posts don't
+  clutter the triage issue.
+- **Daily schedule** — the watcher cron now runs every day (was weekdays), so weekend
+  council/party activity isn't missed.
+
+### Changed
+- Facebook dedup switched from a single latest post id to a timestamp watermark, so every
+  new post in a sweep is checked for relevance (not just the newest one).
+
 ## 2026-12-09
 
 ### Added

@@ -59,6 +59,21 @@ const LOOKAHEAD_DAYS = 42;
 const UA =
   "Mozilla/5.0 (compatible; campaign-tracker-watcher/1.0; +https://github.com/rabid-roo/campaign-tracker)";
 
+// Triage filter for NWP Facebook posts: file only posts that look like council
+// business. A shared link counts, but only off-Facebook (a reel or profile link is
+// not a substantive announcement); otherwise the text must mention an unambiguous
+// governance/action word. Skips photo-ops and celebrations (choir visits, holiday
+// food drives, etc.) so the triage issue isn't noise.
+const RELEVANT_POST_RE =
+  /\b(budget|tax|taxes|surtax|levy|motion|vote|voted|voting|approve|approved|adopt|adopted|council|agenda|bylaw|committee|amendment|resolution|decision|proposal|grant|funding|hire|hiring|hired|freeze|consultant|transit|housing|police|fire|zoning|development|develop|construction|road|safety|enforcement|parking|heritage|downtown|waterfront|pier|infrastructure)\b/i;
+
+function isRelevantPost(post: { text: string | null; link: string | null }): boolean {
+  if (post.link && !/facebook\.com|fb\.com|fb\.watch/i.test(post.link)) {
+    return true;
+  }
+  return RELEVANT_POST_RE.test(post.text?.trim() ?? "");
+}
+
 type MeetingState = {
   name: string;
   date: string; // YYYY-MM-DD
@@ -71,7 +86,7 @@ type State = {
   meetings: Record<string, MeetingState>;
   noticeHash: string;
   newsHash: string;
-  fbLastPostId: string | null;
+  fbLastPostTime: number | null;
   checkedAt: string | null;
 };
 
@@ -100,7 +115,7 @@ const emptyState = (): State => ({
   meetings: {},
   noticeHash: "",
   newsHash: "",
-  fbLastPostId: null,
+  fbLastPostTime: null,
   checkedAt: null,
 });
 
@@ -228,13 +243,19 @@ async function fetchEscribeMeetings(): Promise<EscribeMeeting[]> {
 }
 
 /**
- * Best-effort Apify scrape of the NWP public Facebook page. Returns the latest
- * post (id + url + shared link + text) and any error. Any failure degrades to
- * "check manually".
+ * Best-effort Apify scrape of the NWP public Facebook page. Returns the recent
+ * posts (id + url + shared link + text + timestamp) and any error. Any failure
+ * degrades to "check manually".
  */
 async function checkFacebook(token: string): Promise<{
   error: string | null;
-  post: { id: string; url: string; link: string | null; text: string | null } | null;
+  posts: Array<{
+    id: string;
+    url: string;
+    link: string | null;
+    text: string | null;
+    timestamp: number;
+  }>;
 }> {
   try {
     // Start a run.
@@ -245,19 +266,19 @@ async function checkFacebook(token: string): Promise<{
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           startUrls: [{ url: FB_PAGE_URL }],
-          resultsLimit: 5,
+          resultsLimit: 10,
         }),
       },
     );
     if (!startRes.ok) {
-      return { error: `Apify start HTTP ${startRes.status}`, post: null };
+      return { error: `Apify start HTTP ${startRes.status}`, posts: [] };
     }
     const start = (await startRes.json()) as {
       data?: { id?: string; status?: string };
     };
     const runId = start.data?.id;
     if (!runId) {
-      return { error: "Apify: no run id returned", post: null };
+      return { error: "Apify: no run id returned", posts: [] };
     }
 
     // Poll for completion (bounded).
@@ -276,37 +297,29 @@ async function checkFacebook(token: string): Promise<{
       await sleep(5000);
     }
     if (status !== "SUCCEEDED") {
-      return { error: `Apify run ended as ${status}`, post: null };
+      return { error: `Apify run ended as ${status}`, posts: [] };
     }
 
     const itemsRes = await fetch(
       `https://api.apify.com/v2/actor-runs/${runId}/dataset/items?token=${token}&format=json`,
     );
     const items = (await itemsRes.json()) as Array<Record<string, unknown>>;
-    // Posts are not returned in chronological order — take the newest by unix
-    // timestamp. postId is the dedup key; link/text make the flag actionable.
-    let latest: Record<string, unknown> | null = null;
-    let latestTs = 0;
-    for (const it of items) {
-      const ts = Number(it.timestamp ?? 0);
-      if (ts > latestTs) {
-        latestTs = ts;
-        latest = it;
-      }
-    }
-    const id = latest ? String(latest.postId ?? "") : "";
-    if (!latest || !id) return { error: "no post id in result", post: null };
-    return {
-      error: null,
-      post: {
-        id,
-        url: (typeof latest.url === "string" && latest.url) || FB_PAGE_URL,
-        link: typeof latest.link === "string" && latest.link ? latest.link : null,
-        text: typeof latest.text === "string" && latest.text ? latest.text : null,
-      },
-    };
+    const posts = items
+      .map((it) => {
+        const id = String(it.postId ?? "");
+        const timestamp = Number(it.timestamp ?? 0);
+        return {
+          id,
+          timestamp,
+          url: (typeof it.url === "string" && it.url) || FB_PAGE_URL,
+          link: typeof it.link === "string" && it.link ? it.link : null,
+          text: typeof it.text === "string" && it.text ? it.text : null,
+        };
+      })
+      .filter((p) => p.id && p.timestamp > 0);
+    return { error: null, posts };
   } catch (e) {
-    return { error: String(e), post: null };
+    return { error: String(e), posts: [] };
   }
 }
 
@@ -509,23 +522,33 @@ async function main(): Promise<void> {
       // Best-effort source: a scrape failure (e.g. credit exhausted) is logged,
       // not filed as a daily issue. Fallback C means a human checks by hand.
       console.warn("Facebook check failed —", fb.error);
-    } else if (fb.post) {
-      if (state.fbLastPostId && fb.post.id !== state.fbLastPostId) {
-        const text = fb.post.text?.trim();
+    } else {
+      const lastSeen = state.fbLastPostTime ?? 0;
+      const maxTime = fb.posts.reduce(
+        (m, p) => Math.max(m, p.timestamp),
+        lastSeen,
+      );
+      // Posts newer than the last sweep, newest first, filtered for relevance.
+      const fresh = fb.posts
+        .filter((p) => p.timestamp > lastSeen)
+        .sort((a, b) => b.timestamp - a.timestamp);
+      for (const p of fresh) {
+        if (!isRelevantPost(p)) continue;
+        const text = p.text?.trim();
         const detail = [
           text ? text.slice(0, 200) : null,
-          fb.post.link ? `links to ${fb.post.link}` : null,
+          p.link ? `links to ${p.link}` : null,
         ]
           .filter(Boolean)
           .join(" — ");
         signals.push({
           source: "facebook",
           title: "New NWP Facebook post",
-          url: fb.post.url,
+          url: p.url,
           detail: detail || undefined,
         });
       }
-      state.fbLastPostId = fb.post.id;
+      state.fbLastPostTime = maxTime;
     }
   } else {
     // No token: skip Facebook rather than re-filing a "check manually" signal
