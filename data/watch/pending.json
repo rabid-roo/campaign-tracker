@@ -2,16 +2,20 @@
   "sweepDate": "2026-12-15",
   "signals": [
     {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid028zig1PQs5Zm34PGsfVb12qFC7DyitgxxMXCp9kCZCAP3FSmXFw3x2YmzdCof4uqvl",
-      "detail": "Reporting back from Metro Vancouver.\n\nFriday was Mayor Daniel Fontaine's first full regular board meeting. He brought forward three motions: an independent external core review, letting directors decl"
+      "source": "notice",
+      "title": "Public notices page changed",
+      "url": "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices"
+    },
+    {
+      "source": "news",
+      "title": "Media releases page changed",
+      "url": "https://www.newwestcity.ca/city-hall/news/media-releases"
     },
     {
       "source": "facebook",
       "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02QiQV6VaYwwfEipjmhqsKrS35oP2NYtcCA2DDuncArN5Dp3QvNUmYadGsFRurFuT2l&id=100087730173616",
-      "detail": "Reporting back from Metro Vancouver.\n\nFriday was my first full regular board meeting. I brought forward three motions: an independent external core review, letting directors decline their remuneration"
+      "url": "https://www.facebook.com/nwprogress/posts/pfbid028zig1PQs5Zm34PGsfVb12qFC7DyitgxxMXCp9kCZCAP3FSmXFw3x2YmzdCof4uqvl",
+      "detail": "Reporting back from Metro Vancouver.\n\nFriday was Mayor Daniel Fontaine's first full regular board meeting. He brought forward three motions: an independent external core review, letting directors decl"
     },
     {
       "source": "facebook",
@@ -58,12 +62,6 @@
     {
       "source": "facebook",
       "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid02qU5g1XghTNK8C6rUKQ3X1FYiULqorb11AVkN8vX2ieMxLWi4u8MrAtRKWHN2TKrSl",
-      "detail": "links to http://newwestcity.ca/budget-2027-draft-resolution"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
       "url": "https://www.facebook.com/nwprogress/posts/pfbid02fE64NTKbthpoW8RyTo8ogz8hLtfWuFqXMyQFnpAQvYZuDX8Vxh3ejdomiQy4RrABl",
       "detail": "links to http://newwestcity.ca/massey"
     },
@@ -72,12 +70,6 @@
       "title": "New NWP Facebook post",
       "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0jfpmpjknSPUcGeforoHTpDxq8KMRCw6PbXmXiFd57gS2SGMuGvASUSBEnBrUigiAl&id=100087730173616",
       "detail": "Are great news! I brought forward a motion a few years back to earmark these funds for sports and recreation facilities. The money is now being invested in community. Kudos to the Amateur Sports Counc — links to https://www.newwestcity.ca/city-hall/news/supporting-local-sports-teams-upgrades-sports-facilities"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid0cyN6d5oY4vu3QSZEuSsoxisfsHkg7jmw3n8NAyXC2xENsvbmBo6HmqyE5rk98mpfl",
-      "detail": "Great news! It as a NWP motion that set aside the $3.5M for new sports and recreation investments! — links to https://www.newwestcity.ca/city-hall/news/supporting-local-sports-teams-upgrades-sports-facilities"
     },
     {
       "source": "facebook",
