@@ -1,4 +1,29 @@
 {
-  "sweepDate": "2026-12-14",
-  "signals": []
+  "sweepDate": "2026-12-15",
+  "signals": [
+    {
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/nwprogress/posts/pfbid028zig1PQs5Zm34PGsfVb12qFC7DyitgxxMXCp9kCZCAP3FSmXFw3x2YmzdCof4uqvl",
+      "detail": "Reporting back from Metro Vancouver.\n\nFriday was Mayor Daniel Fontaine's first full regular board meeting. He brought forward three motions: an independent external core review, letting directors decl"
+    },
+    {
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/reel/1712567627326177/",
+      "detail": "The dead tree stumps are now being removed in earnest only to be replaced with new trees in the spring. It's great to see City crews out doing this work over the past few weeks!\n\nBut sadly, that means"
+    },
+    {
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/reel/1156456243970679/",
+      "detail": "If at first you don't succeed, try and try again! Mayor Daniel Fontaine made an attempt to bring forward 3 cost saving motions at the Metro Vancouver Board meeting today - but all were either sent for"
+    },
+    {
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/reel/1034367626389059/",
+      "detail": "At Monday’s Council meeting I spoke in favour of improving pedestrian infrastructure and improving sports and recreation infrastructure."
+    }
+  ]
 }
