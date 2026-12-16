@@ -1,5 +1,5 @@
 {
-  "sweepDate": "2026-12-15",
+  "sweepDate": "2026-12-16",
   "signals": [
     {
       "source": "notice",
@@ -7,15 +7,10 @@
       "url": "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices"
     },
     {
-      "source": "news",
-      "title": "Media releases page changed",
-      "url": "https://www.newwestcity.ca/city-hall/news/media-releases"
-    },
-    {
       "source": "facebook",
       "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid02VdE3T3vn8xFrU1BkSbdFf2tiPcZn1e8nT4mSBythtrLFV7Uvcx4ZrdJE7Bf1rPnLl",
-      "detail": "Final Council meeting of 2026 closed a very hectic election year, with government switching from Community First, five of seven spots, to the NWP, now six of seven.\n\nCouncil approved an additional $3 "
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0TjucAdye7NjrAUXNnoepQq4mKSFjJagXSiTDCdPKPWqGosEFcMLiArAiGCwtGr9fl&id=100087730173616",
+      "detail": "It was great to meet with you to talk about how we can work together to support the infrastructure needs of Queensborough and the rest of New Westminster. Look forward to collaborating with you in the"
     }
   ]
 }
