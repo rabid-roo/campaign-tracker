@@ -1,16 +1,11 @@
 {
-  "sweepDate": "2026-12-16",
+  "sweepDate": "2026-12-17",
   "signals": [
-    {
-      "source": "notice",
-      "title": "Public notices page changed",
-      "url": "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices"
-    },
     {
       "source": "facebook",
       "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0TjucAdye7NjrAUXNnoepQq4mKSFjJagXSiTDCdPKPWqGosEFcMLiArAiGCwtGr9fl&id=100087730173616",
-      "detail": "It was great to meet with you to talk about how we can work together to support the infrastructure needs of Queensborough and the rest of New Westminster. Look forward to collaborating with you in the"
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid022Q3nQBNyRusXJJPf84tWKV6zJM4NsiafY6ehVmGeH3K9goaEHvx7sditXrLGXkPGl&id=100087730173616",
+      "detail": "Great meeting today with senior representatives from Cactus Club, and a tour of their new headquarters in downtown Vancouver.\n\nRich Patterson and I attended as co-chairs of the Economic Development an"
     }
   ]
 }
