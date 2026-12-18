@@ -1,27 +1,7 @@
 {
-  "meetings": {
-    "556c0697-b69c-409f-8d17-057bedb7c18d": {
-      "name": "Notice of Closure - Utility Commission",
-      "date": "2026-12-17",
-      "hasAgenda": true,
-      "agendaDocIds": [
-        26958
-      ],
-      "firstSeen": "2026-12-14"
-    },
-    "16e0c7e1-a40b-4797-957c-13da15ff48fa": {
-      "name": "Utility Commission",
-      "date": "2026-12-17",
-      "hasAgenda": true,
-      "agendaDocIds": [
-        26955,
-        26956
-      ],
-      "firstSeen": "2026-12-14"
-    }
-  },
-  "noticeHash": "cb120baa531168828a7c2105872c4b965ad234763ae94003dd0356d6209a4337",
-  "newsHash": "9dae5c9f7a127a06804b6bdbc6328ccf0f50e087e682fa5b361029d55e9e080c",
-  "fbLastPostTime": 1797460266,
-  "checkedAt": "2026-12-17"
+  "meetings": {},
+  "noticeHash": "c849d5d783453feffbc16d812f00601df54dcdf053f7ccb7dd43c3687f435d09",
+  "newsHash": "37c570d2ef790546e5bcd0f3fb9ec027d0c6181558caefca1815a3c7caf51377",
+  "fbLastPostTime": 1797609604,
+  "checkedAt": "2026-12-18"
 }

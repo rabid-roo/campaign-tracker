@@ -1,11 +1,21 @@
 {
-  "sweepDate": "2026-12-17",
+  "sweepDate": "2026-12-18",
   "signals": [
+    {
+      "source": "notice",
+      "title": "Public notices page changed",
+      "url": "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices"
+    },
+    {
+      "source": "news",
+      "title": "Media releases page changed",
+      "url": "https://www.newwestcity.ca/city-hall/news/media-releases"
+    },
     {
       "source": "facebook",
       "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid022Q3nQBNyRusXJJPf84tWKV6zJM4NsiafY6ehVmGeH3K9goaEHvx7sditXrLGXkPGl&id=100087730173616",
-      "detail": "Great meeting today with senior representatives from Cactus Club, and a tour of their new headquarters in downtown Vancouver.\n\nRich Patterson and I attended as co-chairs of the Economic Development an"
+      "url": "https://www.facebook.com/nwprogress/posts/pfbid02fsST2hzvkjLfrkn1TuxkQH19mkmvR35dSW2NoGyvmnZhChPpBRqjL7YTfLGBWjRml",
+      "detail": "links to https://www.translink.ca/schedules-and-maps/service-changes"
     }
   ]
 }
