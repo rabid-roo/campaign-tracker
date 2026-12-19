@@ -1,5 +1,5 @@
 {
-  "sweepDate": "2026-12-18",
+  "sweepDate": "2026-12-19",
   "signals": [
     {
       "source": "notice",
@@ -14,8 +14,14 @@
     {
       "source": "facebook",
       "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid02fsST2hzvkjLfrkn1TuxkQH19mkmvR35dSW2NoGyvmnZhChPpBRqjL7YTfLGBWjRml",
-      "detail": "links to https://www.translink.ca/schedules-and-maps/service-changes"
+      "url": "https://www.facebook.com/nwprogress/posts/pfbid0prNdM8GGByufi47x6sSzAcX54Wf8fHDPf5Q2hn3ijNegCFSKbzcJbbDPhjnxemwbl",
+      "detail": "A look back at New Westminster's vibrant waterfront back in 1990. What would you like to see on the waterfront today to add more vibrancy?"
+    },
+    {
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid01SMTWWeH5NpdptU584FVX83k5zdpU9esthjZzcY14AoWTb8aBHA4rEpZuZyaUZnal&id=100087730173616",
+      "detail": "A blast from the past! New Westminster's vibrant waterfront market in 1990."
     }
   ]
 }
