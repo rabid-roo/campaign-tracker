@@ -317,7 +317,7 @@ async function main() {
     }));
     writeFileSync(tmp, JSON.stringify(clean, null, 2) + "\n", "utf8");
     console.log("Importing…");
-    execSync(`npx tsx scripts/status/merge.ts ${tmp}`, { stdio: "inherit" });
+    execSync(`npx tsx scripts/status/merge.ts "${tmp}"`, { stdio: "inherit" });
     execSync(`npx tsx scripts/status/import.ts`, { stdio: "inherit" });
     unlinkSync(tmp);
     // Close the issues we processed.
