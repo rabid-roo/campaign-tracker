@@ -3,6 +3,19 @@
 All notable changes to this project, newest first. Entries are grouped by the date they
 landed on `master`.
 
+## 2026-12-20
+
+### Added
+- **Freshet News scraper** — the watcher now pulls Freshet's `new westminster` search
+  results and files new council/politics articles.
+- **Google News scraper** — an RSS query for `"New Westminster"` surfaces stories from
+  every outlet (CBC, CTV, CityNews, Vancouver Sun, Daily Hive, …), not just Freshet.
+
+### Changed
+- Facebook relevance is now a **weighted scorer** (`[strong]` / `[activity]` labels,
+  ranked) instead of a binary keyword match.
+- News headlines are relevance-filtered so crime/traffic/lifestyle noise is dropped.
+
 ## 2026-12-14
 
 ### Added

@@ -47,6 +47,9 @@ const ESCRIBE_CALENDAR =
 const NOTICES_URL =
   "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices";
 const NEWS_URL = "https://www.newwestcity.ca/city-hall/news/media-releases";
+const FRESHET_SEARCH = "https://www.freshetnews.ca/?s=new+westminster";
+const GNEWS_RSS =
+  "https://news.google.com/rss/search?q=%22New%20Westminster%22&hl=en-CA&gl=CA&ceid=CA:en";
 // Facebook pages the watcher scrapes. Official mayor's-office updates moved to a
 // separate "Mayor of New Westminster" page in Dec 2026, so both are watched.
 const FB_PAGE_URLS = [
@@ -66,19 +69,31 @@ const LOOKAHEAD_DAYS = 42;
 const UA =
   "Mozilla/5.0 (compatible; campaign-tracker-watcher/1.0; +https://github.com/rabid-roo/campaign-tracker)";
 
-// Triage filter for NWP Facebook posts: file only posts that look like council
-// business. A shared link counts, but only off-Facebook (a reel or profile link is
-// not a substantive announcement); otherwise the text must mention an unambiguous
-// governance/action word. Skips photo-ops and celebrations (choir visits, holiday
-// food drives, etc.) so the triage issue isn't noise.
-const RELEVANT_POST_RE =
-  /\b(budget|tax|taxes|surtax|levy|motion|vote|voted|voting|approve|approved|adopt|adopted|council|agenda|bylaw|committee|amendment|resolution|decision|proposal|grant|funding|hire|hiring|hired|freeze|consultant|transit|housing|police|fire|zoning|development|develop|construction|road|safety|enforcement|parking|heritage|downtown|waterfront|pier|infrastructure)\b/i;
+// Weighted relevance scoring for Facebook posts. A post is filed when its score
+// is positive; the score also ranks signals (higher = stronger council signal),
+// surfaced as a [strong] / [activity] label in the triage issue.
+const POST_WEIGHTS: Array<{ re: RegExp; w: number }> = [
+  // Concrete decisions / actions.
+  { re: /\b(approve|approved|pass|passed|adopt|adopted|motion|vote|voted|voting|unanimous|budget|bylaw|agenda|directed|funding|fund|allocat|levy|surtax|tax|freeze|hiring|hired|amendment|grant)\b/i, w: 8 },
+  // Substantive topic words.
+  { re: /\b(council|committee|task force|transit|housing|police|fire|zoning|development|develop|construction|road|safety|enforcement|parking|heritage|downtown|waterfront|pier|infrastructure|consultant|reserve|deficit|spending|scenario|recreation|sport|field|arena|library|school|childcare|public hearing|town hall|open house)\b/i, w: 4 },
+  // Activity / engagement (weak evidence — meetings, announcements).
+  { re: /\b(meeting|met|review|report|announce|announcement|update|appoint|workshop|collaborat)\b/i, w: 2 },
+  // Fluff / photo-ops (negative).
+  { re: /\b(christmas|holiday|celebrat|festive|food drive|donate|choir|sang|wonderful|nostalgia|look back|blast from the past|new page|follow|goodies|season|greetings)\b/i, w: -10 },
+];
+
+function scorePost(post: { text: string | null; link: string | null }): number {
+  let score = 0;
+  // An off-Facebook link usually points at a real source (budget, news, etc.).
+  if (post.link && !/facebook\.com|fb\.com|fb\.watch/i.test(post.link)) score += 12;
+  const text = post.text?.trim() ?? "";
+  for (const { re, w } of POST_WEIGHTS) if (re.test(text)) score += w;
+  return score;
+}
 
 function isRelevantPost(post: { text: string | null; link: string | null }): boolean {
-  if (post.link && !/facebook\.com|fb\.com|fb\.watch/i.test(post.link)) {
-    return true;
-  }
-  return RELEVANT_POST_RE.test(post.text?.trim() ?? "");
+  return scorePost(post) > 0;
 }
 
 // --- Facebook post dedup ----------------------------------------------------
@@ -152,6 +167,8 @@ type State = {
   meetings: Record<string, MeetingState>;
   noticeHash: string;
   newsHash: string;
+  freshetUrls: string[];
+  gnewsUrls: string[];
   fbLastPostTime: number | null;
   checkedAt: string | null;
 };
@@ -162,6 +179,8 @@ type Signal = {
     | "agenda"
     | "notice"
     | "news"
+    | "freshet"
+    | "gnews"
     | "facebook"
     | "transparency";
   title: string;
@@ -181,6 +200,8 @@ const emptyState = (): State => ({
   meetings: {},
   noticeHash: "",
   newsHash: "",
+  freshetUrls: [],
+  gnewsUrls: [],
   fbLastPostTime: null,
   checkedAt: null,
 });
@@ -188,7 +209,11 @@ const emptyState = (): State => ({
 function loadState(): State {
   if (!existsSync(STATE_PATH)) return emptyState();
   try {
-    return JSON.parse(readFileSync(STATE_PATH, "utf8")) as State;
+    // Merge with defaults so a newly added state field doesn't break old files.
+    return {
+      ...emptyState(),
+      ...(JSON.parse(readFileSync(STATE_PATH, "utf8")) as State),
+    };
   } catch {
     return emptyState();
   }
@@ -392,6 +417,68 @@ async function checkFacebook(
   }
 }
 
+/** Freshet News is the primary independent coverage of New West council. */
+const FRESHET_NAV =
+  /freshetnews\.ca\/(category|tag|author|page|about|contact|news|arts|sports|real-estate|election|opinion|photos|subscribe|support-us|print-edition|search|candidates|advertise)\//i;
+
+// Council/politics relevance for news headlines (Freshet + Google News). Drops
+// crime, traffic and lifestyle stories that don't touch a tracked promise.
+const NEWS_RELEVANT_RE =
+  /\b(council|budget|tax|levy|surtax|bylaw|transit|cycling|bike|pedestrian|housing|zoning|development|recreation|sport|heritage|waterfront|pier|motion|vote|approve|committee|infrastructure|school district|school board|classroom|childcare|land acknowledgement|caucus|mayor|city hall|consultation|engagement|policy|grant|funding|utility|rate|service change|platform|election|strategy|workshop|public hearing|town hall|proposal|amendment)\b/i;
+
+function isRelevantNews(title: string): boolean {
+  return NEWS_RELEVANT_RE.test(title);
+}
+
+function slugToTitle(url: string): string {
+  const slug = url.split("/").filter(Boolean).pop() ?? "";
+  const words = slug.replace(/-/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+async function fetchFreshetArticles(): Promise<
+  Array<{ url: string; title: string }>
+> {
+  const html = await fetchText(FRESHET_SEARCH);
+  const hrefs = [
+    ...html.matchAll(
+      /<a[^>]+href="(https:\/\/www\.freshetnews\.ca\/[^"?#]+)"[^>]*>/gi,
+    ),
+  ];
+  const seen = new Set<string>();
+  const articles: Array<{ url: string; title: string }> = [];
+  for (const m of hrefs) {
+    const url = m[1].replace(/\/$/, "");
+    if (FRESHET_NAV.test(url) || seen.has(url)) continue;
+    seen.add(url);
+    const slug = url.split("/").filter(Boolean).pop() ?? "";
+    if (slug.length < 20) continue; // skip short / nav slugs
+    articles.push({ url, title: slugToTitle(url) });
+  }
+  return articles;
+}
+
+/** Google News RSS — broad coverage across every outlet (CBC, Global, CTV, …). */
+async function fetchGoogleNews(): Promise<
+  Array<{ title: string; url: string; source: string }>
+> {
+  const xml = await fetchText(GNEWS_RSS);
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  const articles: Array<{ title: string; url: string; source: string }> = [];
+  for (const m of items) {
+    const b = m[1];
+    const raw = b.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "";
+    const link = b.match(/<link>([\s\S]*?)<\/link>/)?.[1] ?? "";
+    const source = b.match(/<source[^>]*>([\s\S]*?)<\/source>/)?.[1] ?? "";
+    if (!raw || !link) continue;
+    // Google News titles are "Headline - Source"; split off the trailing source.
+    const idx = raw.lastIndexOf(" - ");
+    const title = idx > 0 ? raw.slice(0, idx) : raw;
+    articles.push({ title, url: link, source });
+  }
+  return articles;
+}
+
 function buildIssueBody(signals: Signal[]): string {
   const bySource = new Map<Signal["source"], Signal[]>();
   for (const s of signals) {
@@ -427,6 +514,8 @@ function buildIssueBody(signals: Signal[]): string {
   section("Transparency (short-notice agendas)", "transparency");
   section("Public notices", "notice");
   section("News releases", "news");
+  section("Freshet News", "freshet");
+  section("Google News", "gnews");
   section("Facebook (NWP)", "facebook");
 
   lines.push("---");
@@ -580,6 +669,37 @@ async function main(): Promise<void> {
     console.warn("news check failed:", String(e));
   }
 
+  // 3b. Freshet News — independent council coverage.
+  try {
+    const articles = await fetchFreshetArticles();
+    const seen = new Set(state.freshetUrls);
+    for (const a of articles) {
+      if (seen.has(a.url) || !isRelevantNews(a.title)) continue;
+      signals.push({ source: "freshet", title: a.title, url: a.url });
+    }
+    state.freshetUrls = articles.map((a) => a.url).slice(0, 30);
+  } catch (e) {
+    console.warn("freshet check failed:", String(e));
+  }
+
+  // 3c. Google News — broad coverage across all outlets.
+  try {
+    const articles = await fetchGoogleNews();
+    const seen = new Set(state.gnewsUrls);
+    for (const a of articles) {
+      if (seen.has(a.url) || !isRelevantNews(a.title)) continue;
+      signals.push({
+        source: "gnews",
+        title: a.title,
+        url: a.url,
+        detail: a.source || undefined,
+      });
+    }
+    state.gnewsUrls = articles.map((a) => a.url).slice(0, 40);
+  } catch (e) {
+    console.warn("google news check failed:", String(e));
+  }
+
   // 4. Facebook (best-effort).
   // Accept either env name: GitHub secret uses APIFY_API_TOKEN, local .env.local
   // may use APIFY_API_KEY.
@@ -609,7 +729,9 @@ async function main(): Promise<void> {
         .sort((a, b) => b.timestamp - a.timestamp);
       // Collapse near-identical posts (the Mayor's page reposts the NWP page's
       // announcements) before flagging.
-      const relevant = dedupePosts(fresh.filter((p) => isRelevantPost(p)));
+      const relevant = dedupePosts(fresh.filter((p) => isRelevantPost(p))).sort(
+        (a, b) => scorePost(b) - scorePost(a),
+      );
       for (const p of relevant) {
         const text = p.text?.trim();
         const detail = [
@@ -618,11 +740,12 @@ async function main(): Promise<void> {
         ]
           .filter(Boolean)
           .join(" — ");
+        const label = scorePost(p) >= 15 ? "[strong] " : "[activity] ";
         signals.push({
           source: "facebook",
           title: "New NWP Facebook post",
           url: p.url,
-          detail: detail || undefined,
+          detail: (label + (detail ?? "")).trim() || undefined,
         });
       }
       state.fbLastPostTime = maxTime;

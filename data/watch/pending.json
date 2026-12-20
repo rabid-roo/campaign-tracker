@@ -1,17 +1,4 @@
 {
   "sweepDate": "2026-12-20",
-  "signals": [
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/reel/2356984781822899/",
-      "detail": "Had the opportunity to join several members of Council last week to drop off a few Christmas goodies and have a chat with City staff. \n\nA huge thanks to them for providing incredible core services tha"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/reel/3240947579436732/",
-      "detail": "Great to finally see additional signage and enforcement at the Belmont Square next to Tim Horton's in Uptown. \n\nIt's been a long time coming and hopefully will help to improve the public's experience."
-    }
-  ]
+  "signals": []
 }
