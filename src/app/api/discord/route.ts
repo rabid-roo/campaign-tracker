@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { after } from "next/server";
+import { waitUntil } from "@vercel/functions";
 import nacl from "tweetnacl";
 import { createServiceClient } from "@/lib/supabase/service";
 
@@ -113,19 +113,31 @@ export async function POST(req: Request) {
           .map((s) => parseInt(s.trim(), 10) - 1)
           .filter((n) => !Number.isNaN(n) && n >= 0);
 
-    after(async () => {
-      const message = await approveEntries(indices);
-      if (interaction.application_id && interaction.token) {
-        await fetch(
-          `https://discord.com/api/v10/webhooks/${interaction.application_id}/${interaction.token}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ content: message }),
-          },
-        );
-      }
-    });
+    const applicationId = interaction.application_id;
+    const token = interaction.token;
+    waitUntil(
+      (async () => {
+        try {
+          const message = await approveEntries(indices);
+          console.log("approve result:", message);
+          if (applicationId && token) {
+            const res = await fetch(
+              `https://discord.com/api/v10/webhooks/${applicationId}/${token}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ content: message }),
+              },
+            );
+            console.log("follow-up status:", res.status, await res.text());
+          } else {
+            console.error("missing application_id/token:", applicationId, token);
+          }
+        } catch (e) {
+          console.error("approve follow-up failed:", e);
+        }
+      })(),
+    );
 
     return NextResponse.json({ type: 5 }); // DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE
   }
