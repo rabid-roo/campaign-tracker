@@ -74,6 +74,13 @@ async function approveEntries(indices: number[] | "all"): Promise<string> {
 }
 
 export async function POST(req: Request) {
+  if (!PUBLIC_KEY) {
+    return NextResponse.json(
+      { error: "DISCORD_PUBLIC_KEY not configured" },
+      { status: 500 },
+    );
+  }
+
   const signature = req.headers.get("x-signature-ed25519") ?? "";
   const timestamp = req.headers.get("x-signature-timestamp") ?? "";
   const rawBody = await req.text();
