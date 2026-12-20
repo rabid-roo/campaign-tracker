@@ -90,8 +90,14 @@ async function fetchPromises(): Promise<PromiseRow[]> {
 }
 
 function fetchOpenIssues(): Issue[] {
+  // Use the REST API (not `gh issue list`, which hits the search index and lags
+  // a few seconds — the issue may be filed by check.ts moments earlier and not
+  // yet searchable). Filter out pull requests, which the issues endpoint also
+  // returns.
+  const repo = process.env.GITHUB_REPOSITORY ?? "rabid-roo/campaign-tracker";
   const out = execSync(
-    "gh issue list --state open --label needs-triage --json number,title,body",
+    `gh api "repos/${repo}/issues?state=open&labels=needs-triage&per_page=100" ` +
+      `--jq '[.[] | select(.pull_request == null) | {number, title, body}]'`,
     { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 },
   );
   return JSON.parse(out) as Issue[];
@@ -340,15 +346,20 @@ async function main() {
     execSync(`npx tsx scripts/status/merge.ts "${tmp}"`, { stdio: "inherit" });
     execSync(`npx tsx scripts/status/import.ts`, { stdio: "inherit" });
     unlinkSync(tmp);
-    // Close the issues we processed.
+  } else if (dryRun) {
+    console.log("(dry run — nothing imported)");
+  }
+
+  // Close the issues we processed in --auto mode. Do this regardless of whether
+  // anything auto-imported — an issue that only escalated must NOT stay open,
+  // or the next run re-triages the same signals and double-escalates them.
+  if (auto) {
     for (const iss of issues) {
       execSync(
         `gh issue close ${iss.number} --comment "Auto-triaged: ${capped.length} imported, ${escalate.length} escalated for review."`,
         { stdio: "ignore" },
       );
     }
-  } else if (dryRun) {
-    console.log("(dry run — nothing imported)");
   }
 
   // Report.
