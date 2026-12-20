@@ -1,27 +1,17 @@
 {
-  "sweepDate": "2026-12-19",
+  "sweepDate": "2026-12-20",
   "signals": [
     {
-      "source": "notice",
-      "title": "Public notices page changed",
-      "url": "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices"
-    },
-    {
-      "source": "news",
-      "title": "Media releases page changed",
-      "url": "https://www.newwestcity.ca/city-hall/news/media-releases"
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/reel/2356984781822899/",
+      "detail": "Had the opportunity to join several members of Council last week to drop off a few Christmas goodies and have a chat with City staff. \n\nA huge thanks to them for providing incredible core services tha"
     },
     {
       "source": "facebook",
       "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid0prNdM8GGByufi47x6sSzAcX54Wf8fHDPf5Q2hn3ijNegCFSKbzcJbbDPhjnxemwbl",
-      "detail": "A look back at New Westminster's vibrant waterfront back in 1990. What would you like to see on the waterfront today to add more vibrancy?"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid01SMTWWeH5NpdptU584FVX83k5zdpU9esthjZzcY14AoWTb8aBHA4rEpZuZyaUZnal&id=100087730173616",
-      "detail": "A blast from the past! New Westminster's vibrant waterfront market in 1990."
+      "url": "https://www.facebook.com/reel/3240947579436732/",
+      "detail": "Great to finally see additional signage and enforcement at the Belmont Square next to Tim Horton's in Uptown. \n\nIt's been a long time coming and hopefully will help to improve the public's experience."
     }
   ]
 }
