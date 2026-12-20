@@ -2,94 +2,6 @@
   "sweepDate": "2026-12-20",
   "signals": [
     {
-      "source": "freshet",
-      "title": "Utility rates rising in new westminster in 2027",
-      "url": "https://www.freshetnews.ca/utility-rates-rising-in-new-westminster-in-2027"
-    },
-    {
-      "source": "freshet",
-      "title": "New westminster to scrap some bike lanes and focus on pedestrians",
-      "url": "https://www.freshetnews.ca/new-westminster-to-scrap-some-bike-lanes-and-focus-on-pedestrians"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster elected officials to form B.C.’s only non-partisan caucus",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTzNaZDcweFNwNndYdnp6WXNpUFhQVTNsWmhNMFdKTTZWc202b1BiSEVmYkJsU1pDTmkwV0hkZlJfV19ZMWFZRjVlMzcwNmI2Rm1UaWJ5Q3lkU05DSTh2cVI4UXhud3VBNlJIZi1MLV9LdWktRFdHVnBETldRak5ZSTJjcllRc0l3WWs5NXlVWWFOemNJR0lWb21zTVoyX2pnc1dv?oc=5",
-      "detail": "The Langara Voice"
-    },
-    {
-      "source": "gnews",
-      "title": "TransLink offers free transit and extra service this New Year's Eve",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa2N0dk44eTd6RTNNRzR0ZDNRTVphTHVDSnFfaGpZZTlRdE9iS3FuVjcwQXl4VHYwZlZtSjZMdmFad3Z2Z3dnRUsyenpZUDdiYm9iampDclczWExxQlhRRzlHNEtEdXhncTBEV2o1dVRVeThvdnpCdDg5VmJOdHg0VDVGRExQUTFtWlpMcm9nMUR6OGNVMTBnUjZtTWhoMjR2TDhRb25ROVJ1U1FsN2p5ZG9mR3dpNzNobWcxcjZPOEl0R0paTlE0WGNn?oc=5",
-      "detail": "TransLink"
-    },
-    {
-      "source": "gnews",
-      "title": "Pedestrian dead after New Westminster collision",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOM1FKMFF0MjFxY2hTOFBSNnh1SkFHOGgwUzFncXZ6TXM1emcxZ3VLV3F6Y1dlcmJ0MXZfMHRTc0N3aEZXdDZCcDJIazN6QkkzZHdYMHBxZGVsRjlZMGpUd0FDT1JYekFqUHlKMnJVdm5uSlhRZGJHRzYydU5md05zTWJuZkRxaWJFRjUtMzRJdUJGdU0?oc=5",
-      "detail": "CTV News"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster to ‘pause’ land acknowledgements at council meetings",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRjczLTBKVGxHN2RlSjhmZnJ0MEl6dlpqWlhvU3kxa0d1UF8wdEhOVmpmYktNX1V6ODR3RkdzVmpWYzBrSUZuMlJnOVBwWTVjRVVkckN5MGtTallNMGV2Z1ZyRWplQWhSOHRJQllHMVgyWFRFRzZKNGlEYW82ZVFkQVRWc0ZEMVkwSlhsMkEyYjRYZUlHeFlQYw?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster to scrap some bike lanes and focus on pedestrians",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRmVsNHlmamJrTlRhYjgxekNHX05JOU1nQ285Z2poLVh5UllTOFZyNFNLWVc3YmpSdXFTRF9qTHFjT2kzQzBsc1F4S0V0cTBTUUdUU3ZBVmo1NmNiTmZoUVczMzNOaFM2Sm5ZRmRnYmZnR3pIaGdOazdRYjk0dU5HOXIwNU5pZVdVTVdTTGxMbTVMdHVXRHlGTQ?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "Rally outside New Westminster City Hall takes aim at new Council decisions",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVW52RXpBTGVwbURiTFJZWDNjYU05R1p5YXdjUFluRV9CTURTcHlka0dubGJXOGZSdERPZ2tpb2VKOWQ4QVFSa2psVUYyRDRjY3owblFfeU0xRFotd2c4MWJwU09KR1F0Y1lKTDh3Q1JOMDQxM040MVpUZThOLV9ya1dSdXdyVEJTYzkyVmI4Y2ZEZWtJbXlmUHY3c3Brd1RQdFlwcXhuTGpMV2FqMHc?oc=5",
-      "detail": "Frequency News"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster Election Results: Daniel Fontaine elected mayor in Progressives' near sweep of power",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPYjdBQXYzRndLdUtWS0hmNWNqbDhVSm9va2hkLXBNUlFYWmtRYlRHd2pKZ0FFNUZLN2Q0N1Q2NVpNaGlKWkRLOE1jMWltcGJBNVVKa1MwbjJDUU1vZ1p1Smx4d0dES0hYMXBvVEFpbThtdzdFaDBPU1U2YUhzYU9SM2JtMFg?oc=5",
-      "detail": "Vancouver Sun"
-    },
-    {
-      "source": "gnews",
-      "title": "Pedestrian killed after being struck by vehicle in New Westminster, B.C.",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdWs2TFBLOTVBdUtxQlM1ZjhIdlJrNUFoTlNjaW9lS0lOQXhEemZMWDlMWlNWaHc3Q3ZNSnp0djY4S20yRHZvNGgwUWNWWmphQ1JFX29jdmxnVXN3OFVWaGhnUGdnaFB0VDJtQW9ETWw1TVRlUC0wMEF5NWpldFM1WXhreS13UHBmcUxhRXlYYmxmM2t3RkZiY0p4ZmNPSFFNaVllM3RlbF9MWWs?oc=5",
-      "detail": "Energeticcity"
-    },
-    {
-      "source": "gnews",
-      "title": "Pedestrian killed after being struck by vehicle in New Westminster, B.C.",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSmxaOGNfMG43cEN5eTdJNlk5eXprcmxhemI3TzF5aFpsNWZzelBzSHlrTXpMbVFYNFRTQUpJUlFRbExQMi11dnBUdTBSQzhxa21VMWxYU013ZTRCRV9Ub3QzcFNNbjczVThlODFEdW1JeUw2VWgwRFIzQWZYLXJHanNRdlk5UnV4V0E3S0VRMk96Szhrd1BHUW5XSzJyRk5WVUg5NWRR?oc=5",
-      "detail": "iNFOnews.ca"
-    },
-    {
-      "source": "gnews",
-      "title": "Amy Hamm: New Westminster, B.C., the ‘Royal City’ once again thanks to Indigenous mayor",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeEVWQzEwaUJYZkF3Wm1SUkRLNGdnYTFnazFVWW94S0RhUTB4N3BXNS13aUMyM0hBczhKa0F3N0xiZzdmOVFXSWVqRW5PUVdxT1dfZ0Y0OTNvZmRreC1LLUN1M1hYQm9yTEk0X3JySlRZV0h2Y1VuU0dRUXFEZ3NtSjRmUjQ1N3ktVlpkallxZmRaYXQzT24zS2JLQ2FZd2RVQ0xSV25iWFowZmhrWXJKX0RPcWRIZw?oc=5",
-      "detail": "National Post"
-    },
-    {
-      "source": "gnews",
-      "title": "Daniel Fontaine projected to be New Westminster’s next mayor",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPai1kamtmOGVZUmtZM09qS2pOYWZsZjNQaXZrWEthbmRiMG93RU1YczVzZUVXUGdsRnZfSWVxRXo0OHlQMGQ1ckJBYjJxSzRHTUlJZm5wUDZ4c3ZjZmhJSUw2Qmd1RldrMXJTb0E4cHJZT0gtV1N1cnRKWDNqTlN3T1ZEZVlZWGU5R3Z2WUVIdExRTjFITE5zanlEM1E?oc=5",
-      "detail": "Global News"
-    },
-    {
-      "source": "gnews",
-      "title": "Staff vacancies prompt musical chairs at New Westminster City Hall",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV0Yzay1yaTc2bkhra0lVeThtd2NGRl9nempqdUpjTEd1SkZsQWszQzVJdEJvZFR3V09DR0NWUEdXOWpzRmhwQXZwNFRxc0EzX0Y3RU43LXQ3NWZNNE1hOXNJTkgtR1FMd3NfVzh0MW9xczZ1OEZxZnAzVl9vaWhaNkpJRmlTeWNRbmRldld6dVdTcHNTTmFRbU1R?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "Is B.C.’s push for more housing density a threat to New Westminster’s heritage buildings?",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTldnVXdRaHJzQ21ydlNYWmhQc0VEMS01UHhFbUlHNG5wc1o0UnRrRlE5ejhwbVRqNXVERDVyS285c2IxQjNMWFJDNnpENFpieUFKNUw3eUoxdTZfenBzb21yU29wa2hocjd0TzFaaXVOSzNHMTdyNllnczdoQndHdVlzZjNqbDZDNldFMWlqWFlGNTRfWmN1ck9PSVM?oc=5",
-      "detail": "Vancouver Sun"
-    },
-    {
       "source": "gnews",
       "title": "138-year-old heritage home in New Westminster at risk of demolition",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOYXl3TWVPRVFKWmI3SU41Vjc0bWRDVi12WGpzY1R3YWMyeFRaeGJsLS13YU9rdnZKLWRzWElpMUdDZ1lKSk4yaUVBeWQ4ZVVPRjc0UXktcGlDaXJlVnY5TXc0QVhKbV9TMGdEY0JNWWJoc25jVjc2VWtTME0xRFhFNFZPQTFMY2h3UUZyOFNsSjRZQ3JOd3VTdGlpMU1sTDA?oc=5",
@@ -172,42 +84,6 @@
       "title": "Voter turnout soars for New Westminster’s 2026 civic election",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVTh5QlNJZDBXSnlINldDa0h3cGtwZEdNNmZQeTl2My01cWFXY3cyU1BNQXZ3YmV6NDQyWnJCRkdIbVdFMDItNHlHQ3A2VUwtcGVBZGFhQVpoTkxTSF8tM1FSeGoySHhsSjRmbGozS1pUVDJSYTFRdTZ6TFN5ZzI4ZTN6ODhIRklWTFgxc1huT3N6dw?oc=5",
       "detail": "Freshet News"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid028xDBgcArSgS2k3HHss1nxLayo7aU5WuuHWjt4Kg37iSVfau9aPZBFtpkgH9HEDv8l",
-      "detail": "[activity] Reporting back from Metro Vancouver.\n\nFriday was Mayor Daniel Fontaine's first full regular board meeting. He brought forward three motions: an independent external core review, letting directors decl"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid02fhHSjZjBw8Ps58Lo5BKsow7FkXnP9KBtZmvAErUj9JtFMYNjT8W8UTURmk856Cpfl",
-      "detail": "[activity] links to https://www.translink.ca/schedules-and-maps/service-changes"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0365LVHi34Ts9vfjvCioiAGiCwQE1MEZPUhUMLtcdNEMVMCXhWBBtbb58cpXbAuLmTl&id=100087730173616",
-      "detail": "[activity] Great meeting today with senior representatives from Cactus Club, and a tour of their new headquarters in downtown Vancouver.\n\nRich Patterson and I attended as co-chairs of the Economic Development an"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/reel/3240947579436732/",
-      "detail": "[activity] Great to finally see additional signage and enforcement at the Belmont Square next to Tim Horton's in Uptown. \n\nIt's been a long time coming and hopefully will help to improve the public's experience."
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02XF3Jm2MzKcjX1oyS5gArtMedRYdi9RsaoqR7faZo7zs7ZggEY5UGgJZDyj5pfWEtl&id=100087730173616",
-      "detail": "[activity] It was great to meet with you to talk about how we can work together to support the infrastructure needs of Queensborough and the rest of New Westminster. Look forward to collaborating with you in the"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid0RjGqwbkwebLxK7PTyvqVkjwmcy8u2XBoSCqVFZzEd3YpPrJ2RnSyXChvGXZ11ehpl",
-      "detail": "[activity] Final Council meeting of 2026 closed a very hectic election year, with government switching from Community First, five of seven spots, to the NWP, now six of seven.\n\nCouncil approved an additional $3"
     }
   ]
 }
