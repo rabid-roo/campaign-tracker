@@ -11,7 +11,10 @@ landed on `master`.
 - **Google News scraper** — an RSS query for `"New Westminster"` surfaces stories from
   every outlet (CBC, CTV, CityNews, Vancouver Sun, Daily Hive, …), not just Freshet.
 - **LLM auto-triage** — `npm run triage` drafts `status_updates` entries from the open
-  triage issues via DeepSeek, for human review before import.
+  triage issues via DeepSeek; `triage:auto` / `triage:dry-run` apply guardrails
+  (exact match, `in_progress` allowlist, confidence floor, source tier, URL
+  verification, cap) and either import the safe entries or escalate the rest, with
+  Discord / Telegram notifications.
 
 ### Changed
 - Facebook relevance is now a **weighted scorer** (`[strong]` / `[activity]` labels,

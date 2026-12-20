@@ -81,14 +81,38 @@ PDF `CreationDate` is captured at triage time (as with the existing Nov 6
 
 ## Auto-triage
 
-`npm run triage` pulls the open `needs-triage` issues, asks **DeepSeek** to draft
-a `status_updates` entry for each signal that maps to a promise, and writes the
-draft to `data/research/triage-<date>.json` (gitignored). Review the draft, then:
+`scripts/watch/triage.ts` pulls the open `needs-triage` issues, asks **DeepSeek**
+to draft a `status_updates` entry per signal, then applies guardrails and either
+imports the safe entries or escalates them.
 
 ```
-npm run status:merge -- data/research/triage-<date>.json
-npm run status:import
+npm run triage           draft only — writes data/research/triage-<date>.json
+npm run triage:dry-run   run the guardrails, print what WOULD import (imports nothing)
+npm run triage:auto      import the safe entries + notify with anything that needs review
 ```
 
-The LLM does the matching and a critical summary, but a human reviews before
-anything is imported (the "draft + approve" gate).
+**Guardrails** (in `scripts/watch/triage.ts`, all tunable constants):
+
+1. exact promise-title match (no fuzzy)
+2. status allowlist — only `in_progress` auto-imports; `completed` /
+   `partially_complete` / `cancelled` always escalate
+3. confidence ≥ `MIN_CONFIDENCE` (0.5) — the LLM self-scores each mapping
+4. source trust tier — Facebook self-reports escalate; Freshet / Google News /
+   city releases auto-import
+5. the `evidence_url` must resolve (anti-hallucination)
+6. blast-radius cap (`MAX_AUTO_IMPORT`, 10)
+
+Escalated entries land in `data/research/needs-review-<date>.json` and are sent
+to the configured notification channel.
+
+**Notifications** — set one (or both) in `.env.local`:
+
+- **Discord** — create a webhook (Server Settings → Integrations → Webhooks) and
+  set `DISCORD_WEBHOOK_URL=<url>`.
+- **Telegram** — create a bot via `@BotFather`, then set `TELEGRAM_BOT_TOKEN` and
+  `TELEGRAM_CHAT_ID` (your chat id).
+
+When `triage:auto` runs and anything needs review, it posts the auto-imported +
+escalated summary to those channels. Reversibility: every import is a
+`status_updates` row with source + date, and the import is idempotent, so a wrong
+entry is one manual delete.
