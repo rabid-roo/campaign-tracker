@@ -27,6 +27,9 @@
 # large source files (extracted text is committed; raw PDFs are not)
 data/raw/*.pdf
 
+# triage drafts (transient; merged into data/status/updates.json after review)
+data/research/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

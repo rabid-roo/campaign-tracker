@@ -78,3 +78,17 @@ PDF `CreationDate` is captured at triage time (as with the existing Nov 6
   same day without losing or duplicating signals.
 - Pushing with the built-in `GITHUB_TOKEN` does not re-trigger workflows, so the
   state commit can't loop.
+
+## Auto-triage
+
+`npm run triage` pulls the open `needs-triage` issues, asks **DeepSeek** to draft
+a `status_updates` entry for each signal that maps to a promise, and writes the
+draft to `data/research/triage-<date>.json` (gitignored). Review the draft, then:
+
+```
+npm run status:merge -- data/research/triage-<date>.json
+npm run status:import
+```
+
+The LLM does the matching and a critical summary, but a human reviews before
+anything is imported (the "draft + approve" gate).

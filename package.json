@@ -20,7 +20,8 @@
     "goals:migrate": "tsx scripts/goals/migrate-metrics.ts",
     "goals:derive": "tsx scripts/goals/derive.ts",
     "web:link": "tsx scripts/references/link-web.ts",
-    "votes:import": "tsx scripts/votes/import.ts"
+    "votes:import": "tsx scripts/votes/import.ts",
+    "triage": "tsx scripts/watch/triage.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

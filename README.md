@@ -47,6 +47,7 @@ Track election campaign promises and whether the elected government is deliverin
 | `npm run refs:import` | Import references from `data/references/manual.json` |
 | `npm run goals:import` | Import goals |
 | `npm run votes:import` | Import council votes (idempotent upsert) |
+| `npm run triage` | Draft `status_updates` from open triage issues (LLM-assisted) |
 | `npx tsx scripts/tag/100-day-plan.ts` | Tag the NWP 100-day-plan promises |
 
 ## Automation
