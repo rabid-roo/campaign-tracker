@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { after } from "next/server";
 import nacl from "tweetnacl";
 import { createServiceClient } from "@/lib/supabase/service";
 
@@ -91,6 +92,8 @@ export async function POST(req: Request) {
 
   const interaction = JSON.parse(rawBody) as {
     type: number;
+    application_id?: string;
+    token?: string;
     data?: { name?: string; options?: Array<{ name: string; value?: string }> };
   };
 
@@ -99,7 +102,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ type: 1 });
   }
 
-  // Slash command.
+  // Slash command — defer, do the work, then follow up (avoids Discord's 3s timeout).
   if (interaction.type === 2 && interaction.data?.name === "approve") {
     const value =
       interaction.data.options?.find((o) => o.name === "entries")?.value ?? "all";
@@ -109,8 +112,22 @@ export async function POST(req: Request) {
           .split(",")
           .map((s) => parseInt(s.trim(), 10) - 1)
           .filter((n) => !Number.isNaN(n) && n >= 0);
-    const message = await approveEntries(indices);
-    return NextResponse.json({ type: 4, data: { content: message } });
+
+    after(async () => {
+      const message = await approveEntries(indices);
+      if (interaction.application_id && interaction.token) {
+        await fetch(
+          `https://discord.com/api/v10/webhooks/${interaction.application_id}/${interaction.token}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content: message }),
+          },
+        );
+      }
+    });
+
+    return NextResponse.json({ type: 5 }); // DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE
   }
 
   return NextResponse.json({ type: 1 });
