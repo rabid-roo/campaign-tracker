@@ -19,21 +19,39 @@ function verifySignature(signature: string, timestamp: string, rawBody: string):
   }
 }
 
-/** Import approved entries into status_updates (the DB trigger syncs promises). */
-async function approveEntries(indices: number[] | "all"): Promise<string> {
-  const supabase = createServiceClient();
+type PendingRow = {
+  id: string;
+  promise: string;
+  status: string;
+  summary: string | null;
+  evidence_url: string | null;
+  evidence_source: string | null;
+  dated_on: string | null;
+};
 
-  const { data: pending } = await supabase
+/** Live (undecided) queue, in the same order the digest lists it (seq). */
+async function fetchPending(): Promise<PendingRow[]> {
+  const supabase = createServiceClient();
+  const { data } = await supabase
     .from("triage_pending")
     .select("*")
     .eq("decided", false)
-    .order("created_at", { ascending: true });
+    .order("seq", { ascending: true });
+  return (data ?? []) as PendingRow[];
+}
 
-  if (!pending?.length) return "No pending entries to approve.";
+function pick(pending: PendingRow[], indices: number[] | "all"): PendingRow[] {
+  if (indices === "all") return pending;
+  return indices.map((i) => pending[i]).filter(Boolean);
+}
 
-  const selected = indices === "all"
-    ? pending
-    : indices.map((i) => pending[i]).filter(Boolean);
+/** Import approved entries into status_updates (the DB trigger syncs promises). */
+async function approveEntries(indices: number[] | "all"): Promise<string> {
+  const supabase = createServiceClient();
+  const pending = await fetchPending();
+  if (!pending.length) return "No pending entries to approve.";
+
+  const selected = pick(pending, indices);
 
   const { data: party } = await supabase
     .from("parties")
@@ -74,6 +92,48 @@ async function approveEntries(indices: number[] | "all"): Promise<string> {
   return `✅ Approved ${imported}${skipped ? ` (${skipped} skipped)` : ""} of ${selected.length} entries.`;
 }
 
+/** /expand — short summary of what each pending entry would import. */
+async function expand(indices: number[] | "all"): Promise<string> {
+  const pending = await fetchPending();
+  if (!pending.length) return "No pending entries to approve.";
+  const selected = pick(pending, indices);
+  const lines = selected.map(
+    (e, i) =>
+      `${i + 1}. **${e.promise}** [${e.status}]\n   ${e.summary ?? "(no summary)"}`,
+  );
+  return `📋 **${selected.length} pending** — summaries:\n\n${lines.join("\n")}`;
+}
+
+/** /source — the evidence backing each pending entry, to review before approving. */
+async function source(indices: number[] | "all"): Promise<string> {
+  const pending = await fetchPending();
+  if (!pending.length) return "No pending entries to approve.";
+  const selected = pick(pending, indices);
+  const lines = selected.map((e, i) => {
+    const src = e.evidence_source ?? "unknown";
+    const url = e.evidence_url ?? "(no URL)";
+    return `${i + 1}. **${e.promise}**\n   ${src}\n   ${url}`;
+  });
+  return `🔗 **${selected.length} pending** — sources:\n\n${lines.join("\n")}`;
+}
+
+function parseIndices(value: string): number[] | "all" {
+  const trimmed = value.trim();
+  if (trimmed === "all") return "all";
+  return trimmed
+    .split(",")
+    .map((s) => parseInt(s.trim(), 10) - 1)
+    .filter((n) => !Number.isNaN(n) && n >= 0);
+}
+
+type CommandHandler = (value: string) => Promise<string>;
+
+const HANDLERS: Record<string, CommandHandler> = {
+  approve: (v) => approveEntries(parseIndices(v)),
+  expand: (v) => expand(parseIndices(v)),
+  source: (v) => source(parseIndices(v)),
+};
+
 export async function POST(req: Request) {
   if (!PUBLIC_KEY) {
     return NextResponse.json(
@@ -103,30 +163,29 @@ export async function POST(req: Request) {
   }
 
   // Slash command — defer, do the work, then follow up (avoids Discord's 3s timeout).
-  if (interaction.type === 2 && interaction.data?.name === "approve") {
+  if (interaction.type === 2) {
+    const name = interaction.data?.name ?? "";
+    const handler = HANDLERS[name];
     const value =
-      interaction.data.options?.find((o) => o.name === "entries")?.value ?? "all";
-    const indices = value === "all"
-      ? ("all" as const)
-      : value
-          .split(",")
-          .map((s) => parseInt(s.trim(), 10) - 1)
-          .filter((n) => !Number.isNaN(n) && n >= 0);
+      interaction.data?.options?.find((o) => o.name === "entries")?.value ?? "all";
 
     const applicationId = interaction.application_id;
     const token = interaction.token;
+
     waitUntil(
       (async () => {
         try {
-          const message = await approveEntries(indices);
-          console.log("approve result:", message);
+          const message = handler
+            ? await handler(value)
+            : "Unknown command.";
+          console.log(`${name} result:`, message.slice(0, 200));
           if (applicationId && token) {
             const res = await fetch(
               `https://discord.com/api/v10/webhooks/${applicationId}/${token}`,
               {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ content: message }),
+                body: JSON.stringify({ content: message.slice(0, 2000) }),
               },
             );
             console.log("follow-up status:", res.status, await res.text());
@@ -134,7 +193,7 @@ export async function POST(req: Request) {
             console.error("missing application_id/token:", applicationId, token);
           }
         } catch (e) {
-          console.error("approve follow-up failed:", e);
+          console.error(`${name} follow-up failed:`, e);
         }
       })(),
     );

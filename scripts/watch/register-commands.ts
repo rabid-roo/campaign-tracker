@@ -11,18 +11,28 @@ try {
 const APP_ID = process.env.DISCORD_APP_ID;
 const BOT_TOKEN = process.env.DISCORD_BOT_TOKEN;
 
+const ENTRIES_OPTION = {
+  name: "entries",
+  description: "e.g. 'all' or '1,3' (1-based, as listed in the digest)",
+  type: 3, // STRING
+  required: false,
+};
+
 const COMMANDS = [
   {
     name: "approve",
     description: "Approve pending triage entries for import",
-    options: [
-      {
-        name: "entries",
-        description: "e.g. 'all' or '1,3' (1-based, as listed in the digest)",
-        type: 3, // STRING
-        required: false,
-      },
-    ],
+    options: [ENTRIES_OPTION],
+  },
+  {
+    name: "expand",
+    description: "Show a short summary of what each pending entry would import",
+    options: [ENTRIES_OPTION],
+  },
+  {
+    name: "source",
+    description: "Show the evidence sources for each pending entry to review",
+    options: [ENTRIES_OPTION],
   },
 ];
 

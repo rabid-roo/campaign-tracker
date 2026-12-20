@@ -187,8 +187,11 @@ function guardrailReasons(
   return reasons;
 }
 
-/** Write escalated entries to the triage_pending queue (for Discord /approve). */
-async function writePending(escalate: Array<Entry & { reasons: string[] }>): Promise<void> {
+/** Write escalated entries to the triage_pending queue (for Discord /approve),
+ *  then return the full live queue in seq order (matches /approve's numbering). */
+async function writePending(
+  escalate: Array<Entry & { reasons: string[] }>,
+): Promise<Array<{ promise: string | null; status: string }>> {
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
@@ -205,6 +208,13 @@ async function writePending(escalate: Array<Entry & { reasons: string[] }>): Pro
   }));
   const { error } = await supabase.from("triage_pending").insert(rows);
   if (error) console.warn("write pending failed:", error.message);
+
+  const { data } = await supabase
+    .from("triage_pending")
+    .select("promise, status")
+    .eq("decided", false)
+    .order("seq", { ascending: true });
+  return (data ?? []) as Array<{ promise: string | null; status: string }>;
 }
 
 async function notify(title: string, body: string): Promise<void> {
@@ -372,14 +382,17 @@ async function main() {
     mkdirSync(RESEARCH_DIR, { recursive: true });
     const esPath = join(RESEARCH_DIR, `needs-review-${today}.json`);
     writeFileSync(esPath, JSON.stringify(escalate, null, 2) + "\n", "utf8");
-    await writePending(escalate);
-
-    const lines = escalate
+    // writePending inserts the escalations and returns the FULL live queue in
+    // seq order, so the digest numbering matches what /approve / /expand / /source use.
+    const live = await writePending(escalate);
+    const lines = live
       .map((e, i) => `${i + 1}. ${e.promise ?? "(unmapped)"} [${e.status}]`)
       .join("\n");
     const title = `🔔 Tracker triage ${today}`;
     const body =
-      `Auto-imported ${capped.length}, ${escalate.length} need review. Approve in Discord with \`/approve 1,3\` or \`/approve all\`:\n${lines}`;
+      `Auto-imported ${capped.length}; ${live.length} pending review. ` +
+      `Use \`/expand\` for summaries, \`/source\` for evidence, then ` +
+      `\`/approve 1,3\` or \`/approve all\`:\n${lines}`;
     console.log(`\n${escalate.length} escalated → ${esPath}`);
     await notify(title, body);
   } else if (auto) {

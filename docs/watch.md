@@ -102,8 +102,9 @@ npm run triage:auto      import the safe entries + notify with anything that nee
 5. the `evidence_url` must resolve (anti-hallucination)
 6. blast-radius cap (`MAX_AUTO_IMPORT`, 10)
 
-Escalated entries land in `data/research/needs-review-<date>.json` and are sent
-to the configured notification channel.
+Escalated entries land in `data/research/needs-review-<date>.json`, are written to
+the `triage_pending` Supabase table, and are sent to the configured notification
+channel.
 
 **Notifications** — set one (or both) in `.env.local`:
 
@@ -116,3 +117,16 @@ When `triage:auto` runs and anything needs review, it posts the auto-imported +
 escalated summary to those channels. Reversibility: every import is a
 `status_updates` row with source + date, and the import is idempotent, so a wrong
 entry is one manual delete.
+
+### Discord slash-command review
+
+The escalations are also reviewable in Discord through the bot (see
+`src/app/api/discord/route.ts`). Register once with `npm run discord:register`,
+then use:
+
+- `/expand [all|1,3]` — short summary of what each pending entry would import
+- `/source [all|1,3]` — the evidence source + URL behind each pending entry
+- `/approve [all|1,3]` — import the selected entries (marks them decided)
+
+The digest numbers entries 1..N in `seq` order, matching these commands exactly.
+`/approve` defaults to `all`; review with `/expand`/`/source` first.
