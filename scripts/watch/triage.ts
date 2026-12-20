@@ -181,6 +181,26 @@ function guardrailReasons(
   return reasons;
 }
 
+/** Write escalated entries to the triage_pending queue (for Discord /approve). */
+async function writePending(escalate: Array<Entry & { reasons: string[] }>): Promise<void> {
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  );
+  const rows = escalate.map((e) => ({
+    promise: e.promise,
+    status: e.status,
+    summary: e.summary,
+    evidence_url: e.evidence_url,
+    evidence_source: e.evidence_source,
+    dated_on: e.dated_on,
+    confidence: e.confidence ?? null,
+    reason: e.reasons.join(", "),
+  }));
+  const { error } = await supabase.from("triage_pending").insert(rows);
+  if (error) console.warn("write pending failed:", error.message);
+}
+
 async function notify(title: string, body: string): Promise<void> {
   const text = `${title}\n${body}`.slice(0, 1900);
 
@@ -341,14 +361,14 @@ async function main() {
     mkdirSync(RESEARCH_DIR, { recursive: true });
     const esPath = join(RESEARCH_DIR, `needs-review-${today}.json`);
     writeFileSync(esPath, JSON.stringify(escalate, null, 2) + "\n", "utf8");
+    await writePending(escalate);
 
     const lines = escalate
-      .map((e) => `- ${e.promise ?? "(unmapped)"} [${e.status}] — ${e.reasons.join(", ")}`)
+      .map((e, i) => `${i + 1}. ${e.promise ?? "(unmapped)"} [${e.status}]`)
       .join("\n");
     const title = `🔔 Tracker triage ${today}`;
     const body =
-      `Auto-imported ${capped.length}, ${escalate.length} need review:\n${lines}\n\n` +
-      `Review file: data/research/needs-review-${today}.json`;
+      `Auto-imported ${capped.length}, ${escalate.length} need review. Approve in Discord with \`/approve 1,3\` or \`/approve all\`:\n${lines}`;
     console.log(`\n${escalate.length} escalated → ${esPath}`);
     await notify(title, body);
   } else if (auto) {

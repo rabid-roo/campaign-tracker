@@ -23,7 +23,8 @@
     "votes:import": "tsx scripts/votes/import.ts",
     "triage": "tsx scripts/watch/triage.ts",
     "triage:auto": "tsx scripts/watch/triage.ts --auto",
-    "triage:dry-run": "tsx scripts/watch/triage.ts --dry-run"
+    "triage:dry-run": "tsx scripts/watch/triage.ts --dry-run",
+    "discord:register": "tsx scripts/watch/register-commands.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
@@ -31,7 +32,8 @@
     "pdf-parse": "^2.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "tweetnacl": "^1.0.3"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
