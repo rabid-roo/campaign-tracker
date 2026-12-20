@@ -51,6 +51,7 @@ type Signal = { source: string; title: string; url: string; detail?: string };
 type Issue = { number: number; title: string; body: string };
 type PromiseRow = { title: string; current_status: string };
 type Entry = {
+  party: string;
   promise: string | null;
   status: string;
   summary: string;
@@ -259,6 +260,7 @@ async function main() {
     .map(
       (e) =>
         ({
+          party: PARTY_SLUG,
           ...(e as Record<string, unknown>),
           dated_on: (e as { dated_on?: string }).dated_on ?? today,
         }) as Entry,
@@ -303,7 +305,17 @@ async function main() {
   if (auto && capped.length > 0) {
     mkdirSync(RESEARCH_DIR, { recursive: true });
     const tmp = join(RESEARCH_DIR, `auto-${today}-${Date.now()}.json`);
-    writeFileSync(tmp, JSON.stringify(capped, null, 2) + "\n", "utf8");
+    // Strip guardrail-only fields before import (status:merge wants the clean schema).
+    const clean = capped.map((e) => ({
+      party: e.party,
+      promise: e.promise,
+      status: e.status,
+      summary: e.summary,
+      evidence_url: e.evidence_url,
+      evidence_source: e.evidence_source,
+      dated_on: e.dated_on,
+    }));
+    writeFileSync(tmp, JSON.stringify(clean, null, 2) + "\n", "utf8");
     console.log("Importing…");
     execSync(`npx tsx scripts/status/merge.ts ${tmp}`, { stdio: "inherit" });
     execSync(`npx tsx scripts/status/import.ts`, { stdio: "inherit" });
