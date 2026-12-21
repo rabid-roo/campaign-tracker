@@ -1,39 +1,11 @@
 {
-  "sweepDate": "2026-12-20",
+  "sweepDate": "2026-12-21",
   "signals": [
-    {
-      "source": "notice",
-      "title": "Public notices page changed",
-      "url": "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices"
-    },
-    {
-      "source": "news",
-      "title": "Media releases page changed",
-      "url": "https://www.newwestcity.ca/city-hall/news/media-releases"
-    },
-    {
-      "source": "gnews",
-      "title": "Pedestrian killed after being struck by vehicle in New Westminster, B.C.",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSmxaOGNfMG43cEN5eTdJNlk5eXprcmxhemI3TzF5aFpsNWZzelBzSHlrTXpMbVFYNFRTQUpJUlFRbExQMi11dnBUdTBSQzhxa21VMWxYU013ZTRCRV9Ub3QzcFNNbjczVThlODFEdW1JeUw2VWgwRFIzQWZYLXJHanNRdlk5UnV4V0E3S0VRMk96Szhrd1BHUW5XSzJyRk5WVUg5NWRR?oc=5",
-      "detail": "iNFOnews.ca"
-    },
-    {
-      "source": "gnews",
-      "title": "Is B.C.’s push for more housing density a threat to New Westminster’s heritage buildings?",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTldnVXdRaHJzQ21ydlNYWmhQc0VEMS01UHhFbUlHNG5wc1o0UnRrRlE5ejhwbVRqNXVERDVyS285c2IxQjNMWFJDNnpENFpieUFKNUw3eUoxdTZfenBzb21yU29wa2hocjd0TzFaaXVOSzNHMTdyNllnczdoQndHdVlzZjNqbDZDNldFMWlqWFlGNTRfWmN1ck9PSVM?oc=5",
-      "detail": "Vancouver Sun"
-    },
     {
       "source": "gnews",
       "title": "138-year-old heritage home in New Westminster at risk of demolition",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOYXl3TWVPRVFKWmI3SU41Vjc0bWRDVi12WGpzY1R3YWMyeFRaeGJsLS13YU9rdnZKLWRzWElpMUdDZ1lKSk4yaUVBeWQ4ZVVPRjc0UXktcGlDaXJlVnY5TXc0QVhKbV9TMGdEY0JNWWJoc25jVjc2VWtTME0xRFhFNFZPQTFMY2h3UUZyOFNsSjRZQ3JOd3VTdGlpMU1sTDA?oc=5",
       "detail": "Vancouver Sun"
-    },
-    {
-      "source": "gnews",
-      "title": "Pedestrian fatally injured on New Westminster’s Quayside Drive",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVWZZTUVMV2QtMEN6UVoxalRFRWtSb0NiUTB3Q0E4YzNQeHFZaVEyTUZVU2s1NW4wN1RHZVdpQzlFQUxsU1c2bllYQTBhRENJNXE1aV8xTk56b3pFMWN0N3Q2YzQ4RnZhbzEwa3I0TjYtb1VyU0pTSHc5MHpkRU5PVk4tQ3J5Mzk0Z0FTMWwzOA?oc=5",
-      "detail": "Indo-Canadian Voice"
     },
     {
       "source": "gnews",
@@ -49,9 +21,9 @@
     },
     {
       "source": "gnews",
-      "title": "B.C. city rethinks bike lanes as council shifts focus to pedestrians",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUEZWcjJsc1RrRWVJLUZ6V2dMdHRVN25mY0pfTVhMekhVN3hMOTVxcWRidHhiekhDdk5hZFNNX3lpWnVlRnVUNzQ4V3dscW1XMGVSeUlPTzFiUXhROGI3cUJuSjJDZzQ3OHU4aFZYOG80VmxaRWJjU2s0TUhla3NIQnMyUS1uT3Z3RUVEM1ctRFhLWEc5d1dkcEczTi1KNHpXWFNpeUdOZUdoWFlXc1E?oc=5",
-      "detail": "Canadian Cycling Magazine"
+      "title": "Pedestrian fatally injured on New Westminster’s Quayside Drive",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVWZZTUVMV2QtMEN6UVoxalRFRWtSb0NiUTB3Q0E4YzNQeHFZaVEyTUZVU2s1NW4wN1RHZVdpQzlFQUxsU1c2bllYQTBhRENJNXE1aV8xTk56b3pFMWN0N3Q2YzQ4RnZhbzEwa3I0TjYtb1VyU0pTSHc5MHpkRU5PVk4tQ3J5Mzk0Z0FTMWwzOA?oc=5",
+      "detail": "Indo-Canadian Voice"
     },
     {
       "source": "gnews",
@@ -82,12 +54,6 @@
       "title": "New Westminster 2027 budget to focus on core services, affordability",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB4cnhYaVJwUmRRUFFGOGlRUS1xRkEwRzBCa2dTMjFyYUZUME02NkI0d2pwQUpPT0ZqZlEySGkzUlN2MjN2MjFCTlpaMUJWVjJfRlZ5eERTMlFUdWIyWU1uUkNNeVBHYXh0ekJQSkY1a2lmUWFM?oc=5",
       "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "138-year-old heritage home in New Westminster at risk of demolition",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1QLU93dy02dUprU3ZSV2RlZXh3TEVYdXk0VFNwTDdJUWUxMzI4ZFN6S0cyU0ozbDlGcFBLZzdvZE0tclNlY21iRThac0N1M3I1VDRyNWhsNzV5X1BCOUhqdHRrR21pUVJlMnREQmlvd05YNUxKZXhWZ2lVNW5hMlE?oc=5",
-      "detail": "Yahoo News Canada"
     },
     {
       "source": "gnews",
