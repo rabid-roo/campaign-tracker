@@ -1,23 +1,17 @@
 {
-  "sweepDate": "2026-12-21",
+  "sweepDate": "2026-12-22",
   "signals": [
     {
       "source": "gnews",
-      "title": "138-year-old heritage home in New Westminster at risk of demolition",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOYXl3TWVPRVFKWmI3SU41Vjc0bWRDVi12WGpzY1R3YWMyeFRaeGJsLS13YU9rdnZKLWRzWElpMUdDZ1lKSk4yaUVBeWQ4ZVVPRjc0UXktcGlDaXJlVnY5TXc0QVhKbV9TMGdEY0JNWWJoc25jVjc2VWtTME0xRFhFNFZPQTFMY2h3UUZyOFNsSjRZQ3JOd3VTdGlpMU1sTDA?oc=5",
-      "detail": "Vancouver Sun"
+      "title": "End of an Era: Longtime Waterfront Seafood Chain Is Shutting Down Its Last Metro Vancouver Restaurant",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1aTm8zNHk1THBjUzRtQnVPYXdsT040eWNsNUVqT1ZodlRKaFp0aFhMYnB4RmZHQnVDMmRQTEJDaU9zdFp3QWo5QTFjbTd5elN1d0kyVjNUcFFMcmkxYzBBeXlRbkxPWVp6MkJN?oc=5",
+      "detail": "Noms Magazine"
     },
     {
       "source": "gnews",
-      "title": "New Westminster eliminates 3.5 per cent climate action levy starting Jan. 1, 2027",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPekFNcmFVMjh3QnBRWXFSMU1uSmxhaDR1dlJwOG9CUzBiRTNpcFpEWU5rbzZCeFk5NXlSb2lRcTNvY09vdU5BMDhEUEJfZU1oNmZiSC1Remd1X0JaS1dubC1uYW83SkVRTFZSSjBuV2Q1cnlZeHQ3SUJ4d1BoMTlaSG5SN2VfeUpMUGFjOHpyMVlrU2E1TDZUX0pXbzB1c0Y3QWRxVUFEb24?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "Filipino-Canadian Lucas Steele brings youth and sports experience to New Westminster school board race",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNa3lsTzlDeWxlbmNYQVdoZHJTYndibWU1Y1AxMUdIUXhHLWI0eFFOYkRWa2xWU2VCcVBPSFVHN3EzMmdRc2JjUVJZMG9pRktoNDBlZUgyVktkQlctc1Z5U0lvb3BtbGZJRGluWGcwU2FhRVBqOVhpMl9HLXNNMW5EWjRpU29LVlRhbnI4R2o2eVVZSnMxbEJ2MG5LZF9JWGw0OUdXTjFxN1pweDI4VlNJUVh2bU9oNlBnZ2pOSFBibUxKNFk3MUdxdWU0SzF5WmlyZ3ZCTHpSN2dNb2c?oc=5",
-      "detail": "Philippine Canadian Inquirer"
+      "title": "Pedestrian killed after being struck by vehicle in New Westminster, B.C.",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ0g4cWpIa1RMTkNwaXVfeU4tYW51UVY3Vmc5dVpPaVhEYTdHTDBhX1RQWVVqa3ZFM1VwSlV5MVdyanZ4bXFNWndnWmRUNmZTejdKQWJYRXY0WEZmQTVrR1VEM2IwTUNwWTM2TndKRFJCbWNDcU9ZTmdIeWs1OWt2eGRCRWtKblBrcXJEOVAzeV85RVRSUXJZcDFXSEl5UUFyd0l6YWlR?oc=5",
+      "detail": "CKPG Today"
     },
     {
       "source": "gnews",
@@ -27,20 +21,32 @@
     },
     {
       "source": "gnews",
+      "title": "New Westminster councillor advocates for open budget workshops",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUXdWUkdzZW5NeFh2dE5vYUxDMGtWRnpDUnV3MkhsT2tJdXVjZ3BLR0tubzRNZEM1MWU3N0JVb0dQWkhReEZNdkM1WUtYWlNEVDIyc1RpazZJeTJFV1lNYk9LQUdfWmJoNFRIS0FHMVNNbTRQVUczYVVhV1N3dzEyWGRrTXJ1WlRhSEVOYl9sVWlfUTk5?oc=5",
+      "detail": "Freshet News"
+    },
+    {
+      "source": "gnews",
+      "title": "Amy Hamm: New Westminster, B.C., the ‘Royal City’ once again thanks to Indigenous mayor",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE15ZHkxVk1JZ0VrcnFzUlZ2QUgtb1FJVUZsc0FoU2VyUV94S0k4clRLSTF1TDZQbHQwV2N4R2xPNEpOeGRsNjhWbThRbi1CZ21Sckdfd0NsZnhjMFJ4NGU4RFJWSUNIX29KeHpVM0tRNUF5ME0?oc=5",
+      "detail": "Yahoo News Canada"
+    },
+    {
+      "source": "gnews",
+      "title": "138-year-old heritage home in New Westminster at risk of demolition",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOYXl3TWVPRVFKWmI3SU41Vjc0bWRDVi12WGpzY1R3YWMyeFRaeGJsLS13YU9rdnZKLWRzWElpMUdDZ1lKSk4yaUVBeWQ4ZVVPRjc0UXktcGlDaXJlVnY5TXc0QVhKbV9TMGdEY0JNWWJoc25jVjc2VWtTME0xRFhFNFZPQTFMY2h3UUZyOFNsSjRZQ3JOd3VTdGlpMU1sTDA?oc=5",
+      "detail": "Vancouver Sun"
+    },
+    {
+      "source": "gnews",
       "title": "New Westminster's first Indigenous mayor eyes potential new Fraser River bridge | Daily Hive | Urbanized",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaURSdUNvOEpnVjBSZGJ5VjIzV0xyZ2dIUXBKeDNKNU1kQlNyTHllS2xMcTZpRG0tNmkyU0ZmbHVpdkVabmtGMGVobWZQTHJ5cFdLLXQyM0FUWFY1czE5MU9xZUdPSHJ1YkVWZTlDSUxyZ1ZBYTRESHlhLW1HZFdjTjU4eWw1QTNUcWNGQjhQcw?oc=5",
       "detail": "Daily Hive"
     },
     {
       "source": "gnews",
-      "title": "New Westminster City Hall strikes AI working group",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOU0ZaeGFfUDRBZTV0dldoMTIxajlrT24zTGg3Y01mS1dobXo1dDd6MzVQVkdpZkk0UW45anB3NFZmeVlieVliUFIyZkJRcEdnY3VmeWJPTjVYaVdyaDdRUGc5TXZNd1VvT2ZIWWxtNFhqMzNMT0ZJN0drS3BJOE1CMGVsVjc?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster councillor advocates for open budget workshops",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUXdWUkdzZW5NeFh2dE5vYUxDMGtWRnpDUnV3MkhsT2tJdXVjZ3BLR0tubzRNZEM1MWU3N0JVb0dQWkhReEZNdkM1WUtYWlNEVDIyc1RpazZJeTJFV1lNYk9LQUdfWmJoNFRIS0FHMVNNbTRQVUczYVVhV1N3dzEyWGRrTXJ1WlRhSEVOYl9sVWlfUTk5?oc=5",
+      "title": "New Westminster eliminates 3.5 per cent climate action levy starting Jan. 1, 2027",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPekFNcmFVMjh3QnBRWXFSMU1uSmxhaDR1dlJwOG9CUzBiRTNpcFpEWU5rbzZCeFk5NXlSb2lRcTNvY09vdU5BMDhEUEJfZU1oNmZiSC1Remd1X0JaS1dubC1uYW83SkVRTFZSSjBuV2Q1cnlZeHQ3SUJ4d1BoMTlaSG5SN2VfeUpMUGFjOHpyMVlrU2E1TDZUX0pXbzB1c0Y3QWRxVUFEb24?oc=5",
       "detail": "Freshet News"
     },
     {
@@ -51,27 +57,21 @@
     },
     {
       "source": "gnews",
-      "title": "New Westminster 2027 budget to focus on core services, affordability",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB4cnhYaVJwUmRRUFFGOGlRUS1xRkEwRzBCa2dTMjFyYUZUME02NkI0d2pwQUpPT0ZqZlEySGkzUlN2MjN2MjFCTlpaMUJWVjJfRlZ5eERTMlFUdWIyWU1uUkNNeVBHYXh0ekJQSkY1a2lmUWFM?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster council makes substantial changes to its advisory committees",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVEo2UFhMeTBnaUs4T3U3bHp1cHZ1SmlLX21zZm1FaThiM08yNEVKbHZFdXl2SXE0Nnk5ZkdRRFFyQmExREx2UDdaeDBONmJLTmFROTMtZGRETndGa3R4MjJRM2VzRkN4VW1hVlFtNzdETUppY1FMbXlzREZfb1k3WXdOMnVDNm9mT1pqeDFzaEJybkFrLUQwMFhhaEo2VjdadGh6dTJrQQ?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
       "title": "New Westminster townhomes blend heritage-style facades with contemporary living",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcTZkT3MtenlyTGhfSk9xb0JLZnMwYXJXbnFIQThhYzJxckR5MGpxRWtsYVVDbkZHYXd6bjBSWFRyMVJoRklsdERaZHZqX1ctVE9odmduODl2c09HTjYyamQxdkJabFFBaUJsaUZvSU1VSDBLTFg4WWhneThTdW5hVFZ3SkF3Wm9fcWNDVXd6cV90SnViZjJZ?oc=5",
       "detail": "Vancouver Sun"
     },
     {
       "source": "gnews",
-      "title": "Voter turnout soars for New Westminster’s 2026 civic election",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVTh5QlNJZDBXSnlINldDa0h3cGtwZEdNNmZQeTl2My01cWFXY3cyU1BNQXZ3YmV6NDQyWnJCRkdIbVdFMDItNHlHQ3A2VUwtcGVBZGFhQVpoTkxTSF8tM1FSeGoySHhsSjRmbGozS1pUVDJSYTFRdTZ6TFN5ZzI4ZTN6ODhIRklWTFgxc1huT3N6dw?oc=5",
-      "detail": "Freshet News"
+      "title": "138-year-old heritage home in New Westminster at risk of demolition",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1QLU93dy02dUprU3ZSV2RlZXh3TEVYdXk0VFNwTDdJUWUxMzI4ZFN6S0cyU0ozbDlGcFBLZzdvZE0tclNlY21iRThac0N1M3I1VDRyNWhsNzV5X1BCOUhqdHRrR21pUVJlMnREQmlvd05YNUxKZXhWZ2lVNW5hMlE?oc=5",
+      "detail": "Yahoo News Canada"
+    },
+    {
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/nwprogress/posts/pfbid02haH1eJEU8DakPhuZiuAv8dSTviYXySF7QanMLpybkmncGg9azeKBf2mUPDUfDj9nl",
+      "detail": "[strong] New West Councillors Ken Armstrong, the new Chair of the City's Transportation, Traffic and Infrastructure Committee, and Karima Budhwani announced today they intend to introduce a motion at New West  — links to https://nwprogressives.cmail20.com/t/y-e-zlhydly-l-y/"
     }
   ]
 }
