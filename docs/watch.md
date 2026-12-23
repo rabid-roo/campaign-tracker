@@ -110,6 +110,17 @@ matter how old the article is; a genuinely new source is vetted no matter its
 age. This runs in triage before the import/escalate split, so rehashes never
 reach the notification channel.
 
+The comparison uses a **canonical URL** (`canonicalUrl()` in triage.ts), which
+strips tracking / locale / cluster params (`utm_*`, `fbclid`, `gclid`, Google
+News `oc`/`hl`/`gl`/`ceid`, …), drops the fragment, lowercases the host, strips
+`www.` and a trailing slash, and sorts remaining params. So the same article
+re-fetched with a different Google News `oc` or locale, or a Freshet link with
+`utm_source=rss` tacked on, still collides as a rehash. Note: Google News RSS
+links can't be resolved to the publisher over HTTP (they 302 to a JS
+interstitial), so cross-channel duplicates (Freshet-direct vs the same story via
+Google News) are **not** merged by URL — only by canonical URL. This is left
+deliberately conservative: false-positive skips would undermine site accuracy.
+
 Escalated entries land in `data/research/needs-review-<date>.json`, are written to
 the `triage_pending` Supabase table, and are sent to the configured notification
 channel.

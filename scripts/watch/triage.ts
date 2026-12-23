@@ -104,7 +104,7 @@ async function fetchRecordedSources(): Promise<Map<string, Set<string>>> {
   const add = (promiseId: string | null, url: string | null | undefined) => {
     if (!promiseId || !url) return;
     if (!map.has(promiseId)) map.set(promiseId, new Set());
-    map.get(promiseId)!.add(url);
+    map.get(promiseId)!.add(canonicalUrl(url));
   };
 
   const { data: refs } = await supabase
@@ -180,6 +180,46 @@ async function callDeepSeek(prompt: string): Promise<unknown> {
   if (!res.ok) throw new Error(`DeepSeek HTTP ${res.status}: ${await res.text()}`);
   const j = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
   return JSON.parse(j.choices?.[0]?.message?.content ?? "{}");
+}
+
+/**
+ * Tracking / locale / cluster params that don't identify the content. Stripped
+ * so the same source reaches us with (e.g.) a different Google News `oc` or
+ * `hl`/`gl`/`ceid` value and still collides as a rehash.
+ */
+const TRACKING_PARAMS =
+  /^(utm_\w+|fbclid|gclid|dclid|msclkid|oc|hl|gl|ceid|ref|source|campaign|_ga|ga_\w+)$/i;
+
+/**
+ * Canonical form of a source URL, for deterministic "have we cited this already?"
+ * dedup. Safe: never fails, never drops meaningful state.
+ *
+ *   - strips tracking / locale / cluster params (utm_*, fbclid, gclid, Google
+ *     News `oc`/`hl`/`gl`/`ceid`, …)
+ *   - drops the fragment
+ *   - lowercases the host and strips a leading `www.`
+ *   - strips a trailing slash on the path
+ *   - sorts remaining query params (order is not semantic)
+ *
+ * Google News RSS links cannot be resolved to the publisher via HTTP (they 302
+ * to a JS interstitial), so we canonicalize the wrapper URL itself — its base
+ * `news.google.com/rss/articles/<id>` id is stable per article.
+ */
+function canonicalUrl(raw: string): string {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    return raw.trim();
+  }
+  for (const k of [...u.searchParams.keys()]) {
+    if (TRACKING_PARAMS.test(k)) u.searchParams.delete(k);
+  }
+  u.searchParams.sort();
+  u.hash = "";
+  u.hostname = u.hostname.toLowerCase().replace(/^www\./, "");
+  u.pathname = u.pathname.replace(/\/+$/, "") || "/";
+  return u.toString();
 }
 
 /** Anti-hallucination check: the evidence URL must resolve to a real page. */
@@ -343,7 +383,7 @@ async function main() {
   for (const e of entries) {
     const pid = e.promise ? promiseIdByTitle.get(e.promise) : undefined;
     const url = e.evidence_url;
-    if (pid && url && recorded.get(pid)?.has(url)) {
+    if (pid && url && recorded.get(pid)?.has(canonicalUrl(url))) {
       rehashes++;
       continue;
     }
