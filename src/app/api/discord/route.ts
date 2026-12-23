@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { waitUntil } from "@vercel/functions";
 import nacl from "tweetnacl";
 import { createServiceClient } from "@/lib/supabase/service";
+import { canonicalUrl, canonicalHeadline } from "@/lib/canonical";
 
 const PARTY_SLUG = "new-west-progressives";
 const PUBLIC_KEY = process.env.DISCORD_PUBLIC_KEY ?? "";
@@ -27,6 +28,7 @@ type PendingRow = {
   evidence_url: string | null;
   evidence_source: string | null;
   dated_on: string | null;
+  headline: string | null;
 };
 
 /** Live (undecided) queue, in the same order the digest lists it (seq). */
@@ -43,6 +45,38 @@ async function fetchPending(): Promise<PendingRow[]> {
 function pick(pending: PendingRow[], indices: number[] | "all"): PendingRow[] {
   if (indices === "all") return pending;
   return indices.map((i) => pending[i]).filter(Boolean);
+}
+
+/**
+ * Flag possible duplicates among the live queue: two entries that share a
+ * canonical URL or (for entries with a headline) a canonical headline are
+ * probably the same source surfacing twice. Surfaced — not silently dropped —
+ * so the human decides.
+ */
+function flagDuplicates(pending: PendingRow[]): Map<string, string[]> {
+  const flags = new Map<string, string[]>();
+  for (let i = 0; i < pending.length; i++) {
+    const a = pending[i];
+    for (let j = i + 1; j < pending.length; j++) {
+      const b = pending[j];
+      const sameUrl =
+        a.evidence_url &&
+        b.evidence_url &&
+        canonicalUrl(a.evidence_url) === canonicalUrl(b.evidence_url);
+      const sameHeadline =
+        a.headline &&
+        b.headline &&
+        canonicalHeadline(a.headline) === canonicalHeadline(b.headline);
+      if (sameUrl || sameHeadline) {
+        const why = sameUrl ? "same source URL" : "same headline";
+        if (!flags.has(a.id)) flags.set(a.id, []);
+        if (!flags.has(b.id)) flags.set(b.id, []);
+        flags.get(a.id)!.push(`possible duplicate of #${j + 1} (${why})`);
+        flags.get(b.id)!.push(`possible duplicate of #${i + 1} (${why})`);
+      }
+    }
+  }
+  return flags;
 }
 
 /** Import approved entries into status_updates (the DB trigger syncs promises). */
@@ -80,6 +114,7 @@ async function approveEntries(indices: number[] | "all"): Promise<string> {
       evidence_url: e.evidence_url,
       evidence_source: e.evidence_source,
       dated_on: e.dated_on,
+      headline: e.headline,
     });
     if (error) {
       skipped++;
@@ -97,10 +132,12 @@ async function expand(indices: number[] | "all"): Promise<string> {
   const pending = await fetchPending();
   if (!pending.length) return "No pending entries to approve.";
   const selected = pick(pending, indices);
-  const lines = selected.map(
-    (e, i) =>
-      `${i + 1}. **${e.promise}** [${e.status}]\n   ${e.summary ?? "(no summary)"}`,
-  );
+  const flags = flagDuplicates(selected);
+  const lines = selected.map((e, i) => {
+    const dup = flags.get(e.id);
+    const dupNote = dup?.length ? ` ⚠ ${dup.join("; ")}` : "";
+    return `${i + 1}. **${e.promise}** [${e.status}]${dupNote}\n   ${e.summary ?? "(no summary)"}`;
+  });
   return `📋 **${selected.length} pending** — summaries:\n\n${lines.join("\n")}`;
 }
 
@@ -109,10 +146,13 @@ async function source(indices: number[] | "all"): Promise<string> {
   const pending = await fetchPending();
   if (!pending.length) return "No pending entries to approve.";
   const selected = pick(pending, indices);
+  const flags = flagDuplicates(selected);
   const lines = selected.map((e, i) => {
     const src = e.evidence_source ?? "unknown";
     const url = e.evidence_url ?? "(no URL)";
-    return `${i + 1}. **${e.promise}**\n   ${src}\n   ${url}`;
+    const dup = flags.get(e.id);
+    const dupNote = dup?.length ? ` ⚠ ${dup.join("; ")}` : "";
+    return `${i + 1}. **${e.promise}**${dupNote}\n   ${src}\n   ${url}`;
   });
   return `🔗 **${selected.length} pending** — sources:\n\n${lines.join("\n")}`;
 }

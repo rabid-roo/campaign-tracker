@@ -27,6 +27,7 @@ import { execSync } from "node:child_process";
 import { mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { canonicalUrl } from "../../src/lib/canonical";
 
 try {
   process.loadEnvFile(".env.local");
@@ -58,6 +59,7 @@ type Entry = {
   evidence_url: string | null;
   evidence_source: string;
   dated_on: string | null;
+  headline?: string | null;
   confidence?: number;
   reason?: string;
 };
@@ -182,46 +184,6 @@ async function callDeepSeek(prompt: string): Promise<unknown> {
   return JSON.parse(j.choices?.[0]?.message?.content ?? "{}");
 }
 
-/**
- * Tracking / locale / cluster params that don't identify the content. Stripped
- * so the same source reaches us with (e.g.) a different Google News `oc` or
- * `hl`/`gl`/`ceid` value and still collides as a rehash.
- */
-const TRACKING_PARAMS =
-  /^(utm_\w+|fbclid|gclid|dclid|msclkid|oc|hl|gl|ceid|ref|source|campaign|_ga|ga_\w+)$/i;
-
-/**
- * Canonical form of a source URL, for deterministic "have we cited this already?"
- * dedup. Safe: never fails, never drops meaningful state.
- *
- *   - strips tracking / locale / cluster params (utm_*, fbclid, gclid, Google
- *     News `oc`/`hl`/`gl`/`ceid`, …)
- *   - drops the fragment
- *   - lowercases the host and strips a leading `www.`
- *   - strips a trailing slash on the path
- *   - sorts remaining query params (order is not semantic)
- *
- * Google News RSS links cannot be resolved to the publisher via HTTP (they 302
- * to a JS interstitial), so we canonicalize the wrapper URL itself — its base
- * `news.google.com/rss/articles/<id>` id is stable per article.
- */
-function canonicalUrl(raw: string): string {
-  let u: URL;
-  try {
-    u = new URL(raw);
-  } catch {
-    return raw.trim();
-  }
-  for (const k of [...u.searchParams.keys()]) {
-    if (TRACKING_PARAMS.test(k)) u.searchParams.delete(k);
-  }
-  u.searchParams.sort();
-  u.hash = "";
-  u.hostname = u.hostname.toLowerCase().replace(/^www\./, "");
-  u.pathname = u.pathname.replace(/\/+$/, "") || "/";
-  return u.toString();
-}
-
 /** Anti-hallucination check: the evidence URL must resolve to a real page. */
 async function verifyEvidence(url: string): Promise<boolean> {
   try {
@@ -274,6 +236,7 @@ async function writePending(
     evidence_url: e.evidence_url,
     evidence_source: e.evidence_source,
     dated_on: e.dated_on,
+    headline: e.headline ?? null,
     confidence: e.confidence ?? null,
     reason: e.reasons.join(", "),
   }));
@@ -362,6 +325,12 @@ async function main() {
 
   console.log(`Triaging ${signals.length} signals against ${promises.length} promises…`);
   const result = (await callDeepSeek(prompt)) as { entries?: unknown[] };
+  // Map signal URL -> headline, so we can attach the article headline to each
+  // entry (the LLM only echoes the URL; the headline lives on the signal).
+  const headlineByUrl = new Map<string, string>();
+  for (const s of signals) {
+    if (s.title && s.url && !headlineByUrl.has(s.url)) headlineByUrl.set(s.url, s.title);
+  }
   const entries = (Array.isArray(result.entries) ? result.entries : [])
     .filter((e) => Boolean(e && (e as { promise?: string }).promise))
     .map(
@@ -370,6 +339,9 @@ async function main() {
           party: PARTY_SLUG,
           ...(e as Record<string, unknown>),
           dated_on: (e as { dated_on?: string }).dated_on ?? today,
+          headline: (e as { evidence_url?: string }).evidence_url
+            ? headlineByUrl.get((e as { evidence_url?: string }).evidence_url!)
+            : undefined,
         }) as Entry,
     );
 
@@ -443,6 +415,7 @@ async function main() {
       evidence_url: e.evidence_url,
       evidence_source: e.evidence_source,
       dated_on: e.dated_on,
+      headline: e.headline ?? null,
     }));
     writeFileSync(tmp, JSON.stringify(clean, null, 2) + "\n", "utf8");
     console.log("Importing…");

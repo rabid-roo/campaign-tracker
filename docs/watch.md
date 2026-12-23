@@ -103,23 +103,20 @@ npm run triage:auto      import the safe entries + notify with anything that nee
 6. blast-radius cap (`MAX_AUTO_IMPORT`, 10)
 
 **Deterministic dedup** — the "is this new to the action item?" rule, not a
-date window. An entry is dropped as a rehash when its `evidence_url` is already
-recorded against that promise in `references.url` or
+date window. An entry is dropped as a rehash when its canonical `evidence_url` is
+already recorded against that promise in `references.url` or
 `status_updates.evidence_url`. A source we've already cited is a rehash no
 matter how old the article is; a genuinely new source is vetted no matter its
 age. This runs in triage before the import/escalate split, so rehashes never
 reach the notification channel.
 
-The comparison uses a **canonical URL** (`canonicalUrl()` in triage.ts), which
-strips tracking / locale / cluster params (`utm_*`, `fbclid`, `gclid`, Google
-News `oc`/`hl`/`gl`/`ceid`, …), drops the fragment, lowercases the host, strips
-`www.` and a trailing slash, and sorts remaining params. So the same article
-re-fetched with a different Google News `oc` or locale, or a Freshet link with
-`utm_source=rss` tacked on, still collides as a rehash. Note: Google News RSS
-links can't be resolved to the publisher over HTTP (they 302 to a JS
-interstitial), so cross-channel duplicates (Freshet-direct vs the same story via
-Google News) are **not** merged by URL — only by canonical URL. This is left
-deliberately conservative: false-positive skips would undermine site accuracy.
+URL comparison uses `canonicalUrl()` (`src/lib/canonical.ts`), which strips
+tracking / locale / cluster params, the fragment, `www.`, a trailing slash, and
+sorts remaining params. Note: Google News RSS links can't be resolved to the
+publisher over HTTP (they 302 to a JS interstitial), so cross-channel duplicates
+(Freshet-direct vs the same story via Google News) are **not** merged by URL —
+they're flagged as a possible duplicate in the Discord bot via `canonicalHeadline`
+(see above), and left for a human to confirm.
 
 Escalated entries land in `data/research/needs-review-<date>.json`, are written to
 the `triage_pending` Supabase table, and are sent to the configured notification
@@ -149,3 +146,23 @@ then use:
 
 The digest numbers entries 1..N in `seq` order, matching these commands exactly.
 `/approve` defaults to `all`; review with `/expand`/`/source` first.
+
+**Possible-duplicate flags** — `/expand` and `/source` mark entries that look
+like the same source surfacing twice (`⚠ possible duplicate of #N`), by canonical
+URL or canonical headline. These are surfaced, never auto-dropped, so a human
+decides. Headlines are stored on `status_updates` / `triage_pending` (migration
+`0016`) so the comparison works across channels going forward.
+
+### Duplicate detection
+
+The "is this new?" rule compares **canonical** forms (`src/lib/canonical.ts`):
+
+- `canonicalUrl` — strips tracking / locale params (`utm_*`, Google News
+  `oc`/`hl`/`gl`/`ceid`, …), fragment, `www.`, trailing slash; sorts params.
+- `canonicalHeadline` — lowercase, decode entities, strip diacritics/punctuation,
+  collapse whitespace, for cross-channel (Freshet vs Google News) matching.
+
+Triage **drops** an entry whose canonical URL is already recorded on the promise
+(a rehash). Headline matching is **surfaced** as a `⚠` flag in the Discord bot,
+not auto-dropped — it's fuzzy and a false-positive skip would undermine site
+accuracy.

@@ -24,6 +24,7 @@ type Update = {
   evidence_url?: string;
   evidence_source?: string;
   dated_on?: string;
+  headline?: string | null;
 };
 
 type Supabase = SupabaseClient;
@@ -129,7 +130,7 @@ async function main() {
 
     const { data: existing } = await supabase
       .from("status_updates")
-      .select("status, summary, evidence_url, evidence_source, dated_on")
+      .select("status, summary, evidence_url, evidence_source, dated_on, headline")
       .eq("promise_id", promiseId);
 
     const isDup = (existing ?? []).some(
@@ -152,6 +153,7 @@ async function main() {
       evidence_url: u.evidence_url ?? null,
       evidence_source: u.evidence_source ?? null,
       dated_on: u.dated_on ?? null,
+      headline: u.headline ?? null,
     });
     if (error) {
       console.warn(`ERROR "${label}": ${error.message}`);
