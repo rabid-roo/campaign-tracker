@@ -3,6 +3,48 @@
 All notable changes to this project, newest first. Entries are grouped by the date they
 landed on `master`.
 
+## 2026-12-22
+
+### Added
+- **Discord review bot** — a real bot (slash commands via a Vercel interactions endpoint)
+  for reviewing escalated triage entries without leaving Discord:
+  - `/pending` — numbered list of what's still waiting, with duplicate flags
+  - `/expand [all|1,3]` — short summary of what each pending entry would import
+  - `/source [all|1,3]` — the evidence source + URL behind each pending entry
+  - `/approve [all|1,3]` — import the selected entries (marks them decided)
+  - Escalations land in a new `triage_pending` table (migrations `0014`, `0015` — `seq`
+    column for deterministic ordering matching the digest numbering); Discord signature
+    verification via `tweetnacl`; responses deferred with `waitUntil` to avoid the 3s
+    timeout. See `scripts/watch/register-commands.ts` + `src/app/api/discord/route.ts`.
+- **Deterministic source dedup** — the "is this new to the action item?" rule replaced the
+  date window. A source whose canonical URL is already recorded on the promise (in
+  `references.url` or `status_updates.evidence_url`) is dropped as a rehash regardless of
+  age; genuinely new sources are vetted regardless of age.
+- **Canonicalization** (`src/lib/canonical.ts`) — `canonicalUrl` strips tracking / locale /
+  cluster params (`utm_*`, `fbclid`, `gclid`, Google News `oc`/`hl`/`gl`/`ceid`, …), the
+  fragment, `www.`, a trailing slash, and sorts params. `canonicalHeadline` normalizes
+  headlines (lowercase, entity decode, strip diacritics/punctuation, collapse whitespace)
+  for cross-channel lookalike detection.
+- **Possible-duplicate flags** — `/expand` and `/source` mark entries that share a canonical
+  URL or headline (`⚠ possible duplicate of #N`). Surfaced for human review, never
+  auto-dropped — fuzzy headline matching is deliberately conservative.
+- **Headline capture** — article headlines are stored on `status_updates` and
+  `triage_pending` (migration `0016`) so cross-channel matching works going forward.
+
+### Changed
+- **Freshet News scraper** now uses the WordPress REST API (dated posts, real titles) with a
+  fallback to the HTML search page; **Google News** uses `when:30d`. The 30-day window is a
+  *fetch bound*, not a dedup rule — dedup is the deterministic canonical-URL check.
+- Watcher seen-set no longer truncates (`slice(0, 30/40)` removed), so a source once seen
+  is never re-filed.
+
+### Fixed
+- Triage read open issues via `gh issue list` (search API), which lagged a few seconds and
+  could miss an issue `check.ts` had just filed — now uses the GitHub REST API.
+- Triage only closed processed issues when something auto-imported; an issue that only
+  escalated stayed open and was re-triaged next run (double-escalation). Now closed
+  regardless.
+
 ## 2026-12-20
 
 ### Added
