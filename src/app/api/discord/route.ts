@@ -166,12 +166,29 @@ function parseIndices(value: string): number[] | "all" {
     .filter((n) => !Number.isNaN(n) && n >= 0);
 }
 
+/** /pending — numbered list of what's still waiting, with duplicate flags. */
+async function pending(): Promise<string> {
+  const live = await fetchPending();
+  if (!live.length) return "✅ Nothing pending — queue is empty.";
+  const flags = flagDuplicates(live);
+  const lines = live.map((e, i) => {
+    const dup = flags.get(e.id);
+    const dupNote = dup?.length ? ` ⚠ ${dup.join("; ")}` : "";
+    return `${i + 1}. **${e.promise}** [${e.status}]${dupNote}`;
+  });
+  return (
+    `📌 **${live.length} pending** — review with \`/expand\` (summaries), ` +
+    `\`/source\` (evidence), then \`/approve all\` or \`/approve 1,3\`:\n\n${lines.join("\n")}`
+  );
+}
+
 type CommandHandler = (value: string) => Promise<string>;
 
 const HANDLERS: Record<string, CommandHandler> = {
   approve: (v) => approveEntries(parseIndices(v)),
   expand: (v) => expand(parseIndices(v)),
   source: (v) => source(parseIndices(v)),
+  pending: () => pending(),
 };
 
 export async function POST(req: Request) {

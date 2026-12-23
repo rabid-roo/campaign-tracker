@@ -34,6 +34,10 @@ const COMMANDS = [
     description: "Show the evidence sources for each pending entry to review",
     options: [ENTRIES_OPTION],
   },
+  {
+    name: "pending",
+    description: "List what's still waiting for review (with duplicate flags)",
+  },
 ];
 
 async function main() {

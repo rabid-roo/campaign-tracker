@@ -142,6 +142,7 @@ then use:
 
 - `/expand [all|1,3]` — short summary of what each pending entry would import
 - `/source [all|1,3]` — the evidence source + URL behind each pending entry
+- `/pending` — numbered list of what's still waiting, with duplicate flags
 - `/approve [all|1,3]` — import the selected entries (marks them decided)
 
 The digest numbers entries 1..N in `seq` order, matching these commands exactly.
