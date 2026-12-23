@@ -28,8 +28,8 @@ Triage the issue with `status-research` (match each signal to a promise, then
 | Short-notice agendas | agenda first observed < 7 calendar days before meeting | yes (date math) |
 | Public notices | HTML fingerprint diff | partial |
 | Media releases | HTML fingerprint diff | partial |
-| Freshet News | WordPress REST API (7-day window, dated) | partial |
-| Google News | RSS for `"New Westminster" when:7d` (all outlets, relevance-filtered) | yes |
+| Freshet News | WordPress REST API (30-day window, dated) | partial |
+| Google News | RSS for `"New Westminster" when:30d` (all outlets, relevance-filtered) | yes |
 | NWP + Mayor Facebook | Apify `facebook-page-posts-scraper` (both pages, weighted + deduped) | partial |
 
 ## Facebook relevance filter
@@ -101,6 +101,14 @@ npm run triage:auto      import the safe entries + notify with anything that nee
    city releases auto-import
 5. the `evidence_url` must resolve (anti-hallucination)
 6. blast-radius cap (`MAX_AUTO_IMPORT`, 10)
+
+**Deterministic dedup** — the "is this new to the action item?" rule, not a
+date window. An entry is dropped as a rehash when its `evidence_url` is already
+recorded against that promise in `references.url` or
+`status_updates.evidence_url`. A source we've already cited is a rehash no
+matter how old the article is; a genuinely new source is vetted no matter its
+age. This runs in triage before the import/escalate split, so rehashes never
+reach the notification channel.
 
 Escalated entries land in `data/research/needs-review-<date>.json`, are written to
 the `triage_pending` Supabase table, and are sent to the configured notification

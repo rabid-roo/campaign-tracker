@@ -49,7 +49,7 @@ const FACEBOOK_RE = /facebook\.com|fb\.watch/i;
 
 type Signal = { source: string; title: string; url: string; detail?: string };
 type Issue = { number: number; title: string; body: string };
-type PromiseRow = { title: string; current_status: string };
+type PromiseRow = { id: string; title: string; current_status: string };
 type Entry = {
   party: string;
   promise: string | null;
@@ -83,10 +83,41 @@ async function fetchPromises(): Promise<PromiseRow[]> {
   if (!party) return [];
   const { data } = await supabase
     .from("promises")
-    .select("title, current_status")
+    .select("id, title, current_status")
     .eq("party_id", party.id)
     .order("title");
   return (data ?? []) as PromiseRow[];
+}
+
+/**
+ * Every source already recorded against a promise, keyed by promise id.
+ * Deterministic "is this new to the action item?" check: a source that is
+ * already cited (references.url) or already logged as evidence
+ * (status_updates.evidence_url) for the promise is a rehash, not news.
+ */
+async function fetchRecordedSources(): Promise<Map<string, Set<string>>> {
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  );
+  const map = new Map<string, Set<string>>();
+  const add = (promiseId: string | null, url: string | null | undefined) => {
+    if (!promiseId || !url) return;
+    if (!map.has(promiseId)) map.set(promiseId, new Set());
+    map.get(promiseId)!.add(url);
+  };
+
+  const { data: refs } = await supabase
+    .from("references")
+    .select("promise_id, url");
+  for (const r of refs ?? []) add(r.promise_id, r.url);
+
+  const { data: updates } = await supabase
+    .from("status_updates")
+    .select("promise_id, evidence_url");
+  for (const u of updates ?? []) add(u.promise_id, u.evidence_url);
+
+  return map;
 }
 
 function fetchOpenIssues(): Issue[] {
@@ -301,6 +332,28 @@ async function main() {
           dated_on: (e as { dated_on?: string }).dated_on ?? today,
         }) as Entry,
     );
+
+  // Deterministic dedup: drop entries whose evidence URL is already recorded
+  // against that promise (references or status_updates). A source we've already
+  // cited is a rehash, not news — regardless of age.
+  const recorded = await fetchRecordedSources();
+  const promiseIdByTitle = new Map(promises.map((p) => [p.title, p.id]));
+  const fresh: Entry[] = [];
+  let rehashes = 0;
+  for (const e of entries) {
+    const pid = e.promise ? promiseIdByTitle.get(e.promise) : undefined;
+    const url = e.evidence_url;
+    if (pid && url && recorded.get(pid)?.has(url)) {
+      rehashes++;
+      continue;
+    }
+    fresh.push(e);
+  }
+  if (rehashes > 0) {
+    console.log(`Dropped ${rehashes} rehash(es) — source already recorded on the promise.`);
+  }
+  entries.length = 0;
+  entries.push(...fresh);
 
   if (mode === "") {
     mkdirSync(RESEARCH_DIR, { recursive: true });

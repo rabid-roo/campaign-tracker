@@ -52,11 +52,13 @@ const FRESHET_SEARCH = "https://www.freshetnews.ca/?s=new+westminster";
 // titles (the search page returns relevance-sorted results with no dates).
 const FRESHET_API =
   "https://www.freshetnews.ca/wp-json/wp/v2/posts?search=new+westminster";
-// How far back (in days) to accept news articles. The watcher runs daily, so a
-// window that spans several sweeps catches anything a failed run missed without
-// re-surfacing months-old stories. Google News honours a `when:` operator and
-// Freshet's REST API honours an `after` date; both are applied server-side.
-const NEWS_WINDOW_DAYS = 7;
+// How far back (in days) to FETCH news candidates. This is a fetch bound, not a
+// dedup rule: the deterministic "have we already cited this source?" check lives
+// in triage.ts (against references + status_updates), and the watcher's own
+// seen-set (state.freshetUrls / state.gnewsUrls) remembers every URL in this
+// window so a rehash is never re-filed. Generous enough to span a few missed
+// sweeps without resurrecting months-old stories.
+const NEWS_WINDOW_DAYS = 30;
 const GNEWS_RSS =
   `https://news.google.com/rss/search?q=%22New%20Westminster%22%20when%3A${NEWS_WINDOW_DAYS}d&hl=en-CA&gl=CA&ceid=CA:en`;
 // Facebook pages the watcher scrapes. Official mayor's-office updates moved to a
@@ -720,7 +722,7 @@ async function main(): Promise<void> {
       if (seen.has(a.url) || !isRelevantNews(a.title)) continue;
       signals.push({ source: "freshet", title: a.title, url: a.url });
     }
-    state.freshetUrls = articles.map((a) => a.url).slice(0, 30);
+    state.freshetUrls = articles.map((a) => a.url);
   } catch (e) {
     console.warn("freshet check failed:", String(e));
   }
@@ -738,7 +740,7 @@ async function main(): Promise<void> {
         detail: a.source || undefined,
       });
     }
-    state.gnewsUrls = articles.map((a) => a.url).slice(0, 40);
+    state.gnewsUrls = articles.map((a) => a.url);
   } catch (e) {
     console.warn("google news check failed:", String(e));
   }
