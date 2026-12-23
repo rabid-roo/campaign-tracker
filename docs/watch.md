@@ -144,6 +144,7 @@ then use:
 - `/source [all|1,3]` — the evidence source + URL behind each pending entry
 - `/pending` — numbered list of what's still waiting, with duplicate flags
 - `/approve [all|1,3]` — import the selected entries (marks them decided)
+- `/reject [all|1,3]` — dismiss entries without importing (rehash / opinion / not evidence)
 
 The digest numbers entries 1..N in `seq` order, matching these commands exactly.
 `/approve` defaults to `all`; review with `/expand`/`/source` first.
@@ -164,6 +165,8 @@ The "is this new?" rule compares **canonical** forms (`src/lib/canonical.ts`):
   collapse whitespace, for cross-channel (Freshet vs Google News) matching.
 
 Triage **drops** an entry whose canonical URL is already recorded on the promise
-(a rehash). Headline matching is **surfaced** as a `⚠` flag in the Discord bot,
+(a rehash), and **drops opinion/commentary pieces outright** (`OPINION_RE` in
+`triage.ts` — a column, op-ed, or analysis piece is never evidence of a delivered
+outcome). Headline matching is **surfaced** as a `⚠` flag in the Discord bot,
 not auto-dropped — it's fuzzy and a false-positive skip would undermine site
 accuracy.

@@ -25,6 +25,11 @@ const COMMANDS = [
     options: [ENTRIES_OPTION],
   },
   {
+    name: "reject",
+    description: "Dismiss pending entries (rehash / opinion / not evidence)",
+    options: [ENTRIES_OPTION],
+  },
+  {
     name: "expand",
     description: "Show a short summary of what each pending entry would import",
     options: [ENTRIES_OPTION],

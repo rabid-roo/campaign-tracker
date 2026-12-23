@@ -127,6 +127,25 @@ async function approveEntries(indices: number[] | "all"): Promise<string> {
   return `✅ Approved ${imported}${skipped ? ` (${skipped} skipped)` : ""} of ${selected.length} entries.`;
 }
 
+/** Dismiss entries without importing (rehash / opinion / not evidence). */
+async function rejectEntries(indices: number[] | "all"): Promise<string> {
+  const supabase = createServiceClient();
+  const pending = await fetchPending();
+  if (!pending.length) return "No pending entries to reject.";
+
+  const selected = pick(pending, indices);
+  let rejected = 0;
+  for (const e of selected) {
+    const { error } = await supabase
+      .from("triage_pending")
+      .update({ decided: true, approved: false })
+      .eq("id", e.id);
+    if (!error) rejected++;
+  }
+
+  return `🗑️ Rejected ${rejected} of ${selected.length} entries.`;
+}
+
 /** /expand — short summary of what each pending entry would import. */
 async function expand(indices: number[] | "all"): Promise<string> {
   const pending = await fetchPending();
@@ -186,6 +205,7 @@ type CommandHandler = (value: string) => Promise<string>;
 
 const HANDLERS: Record<string, CommandHandler> = {
   approve: (v) => approveEntries(parseIndices(v)),
+  reject: (v) => rejectEntries(parseIndices(v)),
   expand: (v) => expand(parseIndices(v)),
   source: (v) => source(parseIndices(v)),
   pending: () => pending(),

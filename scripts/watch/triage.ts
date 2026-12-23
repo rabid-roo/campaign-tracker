@@ -47,6 +47,10 @@ const MIN_CONFIDENCE = 0.5;
 const MAX_AUTO_IMPORT = 10;
 const AUTO_STATUSES = new Set(["in_progress"]);
 const FACEBOOK_RE = /facebook\.com|fb\.watch/i;
+// Opinion / commentary markers — a column, op-ed, or "analysis" piece is never
+// evidence of a delivered outcome, so it's dropped outright (not even escalated).
+const OPINION_RE =
+  /\b(opinion|commentary|op-?ed|editorial|column|analysis|letter to the editor)\b/i;
 
 type Signal = { source: string; title: string; url: string; detail?: string };
 type Issue = { number: number; title: string; body: string };
@@ -352,6 +356,7 @@ async function main() {
   const promiseIdByTitle = new Map(promises.map((p) => [p.title, p.id]));
   const fresh: Entry[] = [];
   let rehashes = 0;
+  let opinions = 0;
   for (const e of entries) {
     const pid = e.promise ? promiseIdByTitle.get(e.promise) : undefined;
     const url = e.evidence_url;
@@ -359,10 +364,19 @@ async function main() {
       rehashes++;
       continue;
     }
+    // Opinion / commentary is not evidence of delivery — drop it outright.
+    const opText = `${e.evidence_source ?? ""} ${e.summary ?? ""} ${e.reason ?? ""} ${e.headline ?? ""}`;
+    if (OPINION_RE.test(opText)) {
+      opinions++;
+      continue;
+    }
     fresh.push(e);
   }
   if (rehashes > 0) {
     console.log(`Dropped ${rehashes} rehash(es) — source already recorded on the promise.`);
+  }
+  if (opinions > 0) {
+    console.log(`Dropped ${opinions} opinion/commentary piece(s) — not evidence.`);
   }
   entries.length = 0;
   entries.push(...fresh);
