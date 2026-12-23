@@ -2,11 +2,12 @@
 
 Track election campaign promises and whether the elected government is delivering on them — with cited evidence (agendas, minutes, news) and a status timeline per promise.
 
-## Recent changes — 2026-12-09
+## Recent changes — 2026-12-22
 
-- **Council-source watcher** — a GitHub Actions cron (weekdays ~9am Pacific) detects new council meetings/agendas (eScribe), public notices, media releases, and NWP Facebook posts (Apify), flags agendas posted under 7 days' notice, and opens one `needs-triage` issue per sweep. See `docs/watch.md` + `.github/workflows/watch.yml`.
-- **Council votes** — `council_votes` / `council_vote_cast` / `council_vote_promises` (migrations `0012`, `0013`) record how each councillor voted on prior motions, linked to promises. Promise pages show a "Council votes" panel; an explicit `flip` flag marks genuine "voted against, now implementing" cases (distinct from consistent opposition and reverse flips).
-- **Facebook auto-pull** — the watcher scrapes the public NWP Facebook page (Apify `facebook-posts-scraper`, ~$0.75/mo) and surfaces new posts with their shared link/text in the triage issue.
+- **Fully-automated triage loop** — the daily watcher now feeds an LLM auto-triage step that maps signals to promises, auto-imports the safe ones, and escalates the uncertain ones for human review. See "Automation" below + `docs/watch.md`.
+- **Discord review bot** — escalated entries are reviewed from Discord with slash commands: `/pending` (list the queue), `/expand` (summaries), `/source` (evidence), and `/approve all|1,3` (import). The bot flags **possible duplicates** (same source URL or headline) for manual review. See `docs/watch.md`.
+- **Deterministic dedup** — a source is a "rehash" only if its canonical URL (tracking/locale params stripped) is already cited on that promise; genuinely new sources are vetted regardless of age. Cross-channel lookalikes (same story via Freshet vs Google News) are surfaced as `⚠` duplicate flags, not silently dropped.
+- **More news sources** — the watcher pulls Freshet News (WordPress REST API) and Google News (`"New Westminster" when:30d`) alongside eScribe meetings/agendas, public notices, media releases, and NWP Facebook posts.
 
 ## Trackers
 
@@ -19,14 +20,15 @@ Track election campaign promises and whether the elected government is deliverin
 1. **Scrape** platform text → `data/raw/`
 2. **Itemize** into promises → `data/items/<party>.promises.json`
 3. **Import** to Supabase (`npm run import`)
-4. **Research** delivery status from agendas, minutes and news → `status:merge` (the `status:import` step auto-runs via CI on push)
-5. **Surface** on the site: status badges, plan tags (e.g. "100-Day Plan"), evidence timeline, references, goals, and an "accurate?" vote.
+4. **Watch** — a daily GitHub Action scans council sources (meetings, agendas, notices, news, Facebook) and opens a `needs-triage` issue when anything is new
+5. **Triage** — an LLM auto-triage step maps signals to promises, auto-imports the safe ones, and escalates the uncertain ones to a Discord review queue
+6. **Surface** on the site: status badges, plan tags (e.g. "100-Day Plan"), evidence timeline, references, goals, council votes, and an "accurate?" vote.
 
 ## Stack
 
 - **Next.js 16** (App Router, Turbopack) + TypeScript + Tailwind CSS
 - **Supabase** (Postgres) — public read-only (RLS); writes via service-role key
-- **Deployed on Vercel** (`campaign-tracker-jet-zeta.vercel.app`), auto-deploying from the private GitHub repo
+- **Deployed on Vercel** (`campaign-tracker-jet-zeta.vercel.app`), auto-deploying from the GitHub repo
 
 ## Getting started
 
@@ -48,13 +50,17 @@ Track election campaign promises and whether the elected government is deliverin
 | `npm run goals:import` | Import goals |
 | `npm run votes:import` | Import council votes (idempotent upsert) |
 | `npm run triage` | Draft `status_updates` from open triage issues (LLM-assisted) |
+| `npm run triage:dry-run` | Run triage guardrails without importing anything |
+| `npm run triage:auto` | Auto-import safe entries + escalate the rest (runs in CI) |
+| `npm run discord:register` | Register the Discord slash commands (`/pending`, `/expand`, `/source`, `/approve`) |
 | `npx tsx scripts/tag/100-day-plan.ts` | Tag the NWP 100-day-plan promises |
 
 ## Automation
 
 - **Code** — push to `master` → Vercel auto-deploys production.
 - **Data** — push `data/status/**`, `data/references/**`, or `data/goals/**` → the `import-data` GitHub Action auto-runs the import scripts (idempotent). See `.github/workflows/import-data.yml`.
-- **Watch** — the `watch` GitHub Action runs weekdays (~9am Pacific) and opens a `needs-triage` issue when new council meetings, agendas, notices, news, or NWP Facebook posts appear. See `.github/workflows/watch.yml` + `docs/watch.md`.
+- **Watch + triage** — the `watch` GitHub Action runs daily (~9am Pacific): it scans council sources, opens a `needs-triage` issue when anything is new, then the auto-triage step maps signals to promises, imports the safe ones, escalates the uncertain ones to the Discord review queue, and commits `data/watch/` + `data/status/` back (as `campaign-tracker[bot]`). See `.github/workflows/watch.yml` + `docs/watch.md`.
+- **Discord review** — escalated entries are approved from Discord with `/approve all|1,3`; `/pending` re-lists the queue, `/expand` shows summaries, `/source` shows evidence. Duplicate sources are flagged with `⚠`.
 - **Migrations** — manual (SQL editor / `supabase db push`).
 
 ## Docs
