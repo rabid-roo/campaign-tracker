@@ -48,8 +48,17 @@ const NOTICES_URL =
   "https://www.newwestcity.ca/city-hall/council-meetings-materials/public-notices";
 const NEWS_URL = "https://www.newwestcity.ca/city-hall/news/media-releases";
 const FRESHET_SEARCH = "https://www.freshetnews.ca/?s=new+westminster";
+// Freshet also exposes the WordPress REST API, which returns clean dates + real
+// titles (the search page returns relevance-sorted results with no dates).
+const FRESHET_API =
+  "https://www.freshetnews.ca/wp-json/wp/v2/posts?search=new+westminster";
+// How far back (in days) to accept news articles. The watcher runs daily, so a
+// window that spans several sweeps catches anything a failed run missed without
+// re-surfacing months-old stories. Google News honours a `when:` operator and
+// Freshet's REST API honours an `after` date; both are applied server-side.
+const NEWS_WINDOW_DAYS = 7;
 const GNEWS_RSS =
-  "https://news.google.com/rss/search?q=%22New%20Westminster%22&hl=en-CA&gl=CA&ceid=CA:en";
+  `https://news.google.com/rss/search?q=%22New%20Westminster%22%20when%3A${NEWS_WINDOW_DAYS}d&hl=en-CA&gl=CA&ceid=CA:en`;
 // Facebook pages the watcher scrapes. Official mayor's-office updates moved to a
 // separate "Mayor of New Westminster" page in Dec 2026, so both are watched.
 const FB_PAGE_URLS = [
@@ -437,8 +446,36 @@ function slugToTitle(url: string): string {
 }
 
 async function fetchFreshetArticles(): Promise<
-  Array<{ url: string; title: string }>
+  Array<{ url: string; title: string; date: string }>
 > {
+  // Prefer the REST API: it returns a real `date` per post so we can cut off at
+  // the window and drop stale matches. Fall back to the HTML search page if the
+  // API is unavailable (then we can't date-filter, so we only take the newest).
+  try {
+    const after = new Date(
+      Date.now() - NEWS_WINDOW_DAYS * 86_400_000,
+    ).toISOString();
+    const apiUrl = `${FRESHET_API}&after=${encodeURIComponent(after)}&per_page=30&_fields=link,date,title`;
+    const res = await fetch(apiUrl, { headers: { "User-Agent": UA } });
+    if (res.ok) {
+      const posts = (await res.json()) as Array<{
+        link?: string;
+        date?: string;
+        title?: { rendered?: string };
+      }>;
+      const articles: Array<{ url: string; title: string; date: string }> = [];
+      for (const p of posts) {
+        const url = (p.link ?? "").replace(/\/$/, "");
+        if (!url || FRESHET_NAV.test(url)) continue;
+        const title = p.title?.rendered ?? slugToTitle(url);
+        articles.push({ url, title, date: p.date ?? "" });
+      }
+      if (articles.length) return articles;
+    }
+  } catch {
+    // fall through to the HTML scraper
+  }
+
   const html = await fetchText(FRESHET_SEARCH);
   const hrefs = [
     ...html.matchAll(
@@ -446,35 +483,41 @@ async function fetchFreshetArticles(): Promise<
     ),
   ];
   const seen = new Set<string>();
-  const articles: Array<{ url: string; title: string }> = [];
+  const articles: Array<{ url: string; title: string; date: string }> = [];
   for (const m of hrefs) {
     const url = m[1].replace(/\/$/, "");
     if (FRESHET_NAV.test(url) || seen.has(url)) continue;
     seen.add(url);
     const slug = url.split("/").filter(Boolean).pop() ?? "";
     if (slug.length < 20) continue; // skip short / nav slugs
-    articles.push({ url, title: slugToTitle(url) });
+    articles.push({ url, title: slugToTitle(url), date: "" });
   }
   return articles;
 }
 
 /** Google News RSS — broad coverage across every outlet (CBC, Global, CTV, …). */
 async function fetchGoogleNews(): Promise<
-  Array<{ title: string; url: string; source: string }>
+  Array<{ title: string; url: string; source: string; date: string }>
 > {
   const xml = await fetchText(GNEWS_RSS);
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
-  const articles: Array<{ title: string; url: string; source: string }> = [];
+  const cutoff = Date.now() - NEWS_WINDOW_DAYS * 86_400_000;
+  const articles: Array<{ title: string; url: string; source: string; date: string }> = [];
   for (const m of items) {
     const b = m[1];
     const raw = b.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "";
     const link = b.match(/<link>([\s\S]*?)<\/link>/)?.[1] ?? "";
     const source = b.match(/<source[^>]*>([\s\S]*?)<\/source>/)?.[1] ?? "";
+    const pubDate = b.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1] ?? "";
     if (!raw || !link) continue;
+    // Drop stories older than the window (Google's default RSS is relevance-sorted
+    // and can return months-old items).
+    const t = Date.parse(pubDate);
+    if (pubDate && !Number.isNaN(t) && t < cutoff) continue;
     // Google News titles are "Headline - Source"; split off the trailing source.
     const idx = raw.lastIndexOf(" - ");
     const title = idx > 0 ? raw.slice(0, idx) : raw;
-    articles.push({ title, url: link, source });
+    articles.push({ title, url: link, source, date: pubDate });
   }
   return articles;
 }

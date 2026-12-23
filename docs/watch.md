@@ -28,8 +28,8 @@ Triage the issue with `status-research` (match each signal to a promise, then
 | Short-notice agendas | agenda first observed < 7 calendar days before meeting | yes (date math) |
 | Public notices | HTML fingerprint diff | partial |
 | Media releases | HTML fingerprint diff | partial |
-| Freshet News | WordPress search results (article links, relevance-filtered) | partial |
-| Google News | RSS for `"New Westminster"` (all outlets, relevance-filtered) | yes |
+| Freshet News | WordPress REST API (7-day window, dated) | partial |
+| Google News | RSS for `"New Westminster" when:7d` (all outlets, relevance-filtered) | yes |
 | NWP + Mayor Facebook | Apify `facebook-page-posts-scraper` (both pages, weighted + deduped) | partial |
 
 ## Facebook relevance filter
