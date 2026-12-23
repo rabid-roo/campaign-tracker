@@ -136,7 +136,7 @@ async function expand(indices: number[] | "all"): Promise<string> {
   const lines = selected.map((e, i) => {
     const dup = flags.get(e.id);
     const dupNote = dup?.length ? ` ⚠ ${dup.join("; ")}` : "";
-    return `${i + 1}. **${e.promise}** [${e.status}]${dupNote}\n   ${e.summary ?? "(no summary)"}`;
+    return `**${i + 1}.** **${e.promise}** [${e.status}]${dupNote}\n   ${e.summary ?? "(no summary)"}`;
   });
   return `📋 **${selected.length} pending** — summaries:\n\n${lines.join("\n")}`;
 }
@@ -152,7 +152,7 @@ async function source(indices: number[] | "all"): Promise<string> {
     const url = e.evidence_url ?? "(no URL)";
     const dup = flags.get(e.id);
     const dupNote = dup?.length ? ` ⚠ ${dup.join("; ")}` : "";
-    return `${i + 1}. **${e.promise}**${dupNote}\n   ${src}\n   ${url}`;
+    return `**${i + 1}.** **${e.promise}**${dupNote}\n   ${src}\n   ${url}`;
   });
   return `🔗 **${selected.length} pending** — sources:\n\n${lines.join("\n")}`;
 }
@@ -174,7 +174,7 @@ async function pending(): Promise<string> {
   const lines = live.map((e, i) => {
     const dup = flags.get(e.id);
     const dupNote = dup?.length ? ` ⚠ ${dup.join("; ")}` : "";
-    return `${i + 1}. **${e.promise}** [${e.status}]${dupNote}`;
+    return `**${i + 1}.** **${e.promise}** [${e.status}]${dupNote}`;
   });
   return (
     `📌 **${live.length} pending** — review with \`/expand\` (summaries), ` +

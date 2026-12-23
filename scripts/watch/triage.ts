@@ -451,8 +451,10 @@ async function main() {
     // writePending inserts the escalations and returns the FULL live queue in
     // seq order, so the digest numbering matches what /approve / /expand / /source use.
     const live = await writePending(escalate);
+    // Bold the number so Discord doesn't re-render `1. ` as an ordered list and
+    // drop the numbering (which /approve 1,3 depends on).
     const lines = live
-      .map((e, i) => `${i + 1}. ${e.promise ?? "(unmapped)"} [${e.status}]`)
+      .map((e, i) => `**${i + 1}.** ${e.promise ?? "(unmapped)"} [${e.status}]`)
       .join("\n");
     const title = `🔔 Tracker triage ${today}`;
     const body =
