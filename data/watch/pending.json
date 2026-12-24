@@ -1,88 +1,29 @@
 {
-  "sweepDate": "2026-12-23",
+  "sweepDate": "2026-12-24",
   "signals": [
     {
-      "source": "freshet",
-      "title": "New Westminster Schools to advocate for provincewide school AI policy",
-      "url": "https://www.freshetnews.ca/new-westminster-schools-to-advocate-for-provincewide-school-ai-policy"
+      "source": "gnews",
+      "title": "Métis mayor puts New Westminster land acknowledgment on hold",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPU2prVjJaS0dxa2Y3M1ZVdUNQUDhUVFYzbm90cjYzRlZzWXlKNmdfOVc0MXYwcURqWXJrNExnd1V6bUJrSklnX3Z1T2lPS0RpVFFwcFB5S3l6Qm1XVHBKVjdpbmZERjB2eG4tYko2NE9oeVg1RXZseUc1bmYtRW1qR2hPOGhuUi1qekNUeTNJazJBRDBuOVB3?oc=5",
+      "detail": "Vancouver Sun"
     },
     {
       "source": "gnews",
-      "title": "New Westminster's permanent standard time motion highlights public division in B.C.",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBvNFZ1dTEyeUExeGZwTXlIZFI4S0g1dEE3X2pjS1JwaGNLbjlWd25RRnlpQ0doSW1mdmJ4eVQzaUgwaWo1MzBSMXR0QnUtaDlVY3FsbUVvdzMyNHNKNmtGR3cxa2taZDJZd19wUHE5ZDhPZw?oc=5",
-      "detail": "Daily Hive"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster councillor advocates for open budget workshops",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUXdWUkdzZW5NeFh2dE5vYUxDMGtWRnpDUnV3MkhsT2tJdXVjZ3BLR0tubzRNZEM1MWU3N0JVb0dQWkhReEZNdkM1WUtYWlNEVDIyc1RpazZJeTJFV1lNYk9LQUdfWmJoNFRIS0FHMVNNbTRQVUczYVVhV1N3dzEyWGRrTXJ1WlRhSEVOYl9sVWlfUTk5?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "Vote for the best businesses in Burnaby and New West and you could win a $250 gift card",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQWTJsanJrODM2LVJUdVQzcXRUSmEwdEpibU50eG42YWFpb0JwcmxHZEZNNktYSUdUa1hGM3ZKU09HNHVmbjljaUFVTmlzS2hVYXFjYTRwNnQ1LUktVzNfTHNrdkJqelNyTHFraHFwMkVBU3V6WklUS2w2YTEyVHowU3loOUxpQ0xkWmVvVWRR?oc=5",
-      "detail": "Vancouver Is Awesome"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster wants to cap 2027 property tax hike at 3.9 per cent",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMjlzdEl4VjVMZ3FsYkJwdEg4RUVzTzZnUFgydkJ0TG1fWWpQWWY2TnktS3BZdVQ3X3V1cDROdU1Fb01OVF9sS3d0WDg4QTlUZVl6bDdHOHNsS0VnbkVWQmZsbVRUUlRITHBtdGlvWVFJeVA2SDQzdGNObnZqcTg5UHcwV1l3Q1RoczZFTjZ4NWpwd0x1N3pNZzBLVQ?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster mayor’s first Metro Vancouver cheque to go to CKNW Kids’ Fund",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLWtLcEJMVTZLRHNPSTktcFN1Z2hyV1cySnhlS0xwaUdiSWdLMVFfeFRmMnEyM2phT3NUUmhRWXM4cE9lZXZNUm1VSUVYWFpUNFVzTXNlblF1QklRU0dxcG16QllpWDREc2s4TzFoVW1HNkE0ZzhEVXZNRVRCclpaeXJjd1dUQ3dyenRrbGJmR0d4YmxSbE9Ham5yRFNGaVk3ZEMzNnhB?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster Schools to advocate for provincewide school AI policy",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxON3BmQzlqUkVmTWZ4WmhQUUQ4Z1BOVnJSVGEwR0ZQbjdVSGJ3djVTWVpxWkRMWm9xcUo3aGtfLTRTNUllT2tEc2xxdXp6TDEya2F1eE1wZURWYldqb1dYVE5HaXVBaUh5OElUNTg4eUNHUWw5SjlWZGhwbHBNWXZIZzBFbUY4M0FHNXFnVG9CWmxhODlkRk1uaTlaNWNuQQ?oc=5",
-      "detail": "Freshet News"
+      "title": "Métis mayor puts New Westminster land acknowledgment on hold",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE85N0s0NWI4Zmw2UWlGanBSa3huRjdaanR6X0F2Ykl5ZmJ3MjZPR0o0QXQ5RnNvTUNDT09vUkVURUx5R0E1d2hHVDUtelJ4VGxkbWU1M3ZJdHM3bVpaTDY0WkdEWGtWZUhJRVBGcUkwX0hOTkduaTFuTA?oc=5",
+      "detail": "Yahoo News Canada"
     },
     {
       "source": "gnews",
       "title": "Pedestrian killed after being struck by vehicle in New Westminster, B.C.",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdU03RXVuR0U0MTFsMWlyblgyLW9TenlQU2tZTkxRNmt6NjRpNGVsOUhtZ0pjS1ctaUU1MnlESHZXQzhmZWdMdFVFMzdBTzk2NWhTdFNETy03ZklqbVlWVHpZeUM0YjNGMFliU2w3QVBDRXdJb1BqSGdkMW5vTktDNnZyTWl6Tms2bFc5MGFudnZTQk9OZWt6cWNtNS1ZRWVnclpYUHpPelhxMFdsckliT042eG81ZmpCb2V1aHBJeTJIQQ?oc=5",
-      "detail": "Castanet"
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSmxaOGNfMG43cEN5eTdJNlk5eXprcmxhemI3TzF5aFpsNWZzelBzSHlrTXpMbVFYNFRTQUpJUlFRbExQMi11dnBUdTBSQzhxa21VMWxYU013ZTRCRV9Ub3QzcFNNbjczVThlODFEdW1JeUw2VWgwRFIzQWZYLXJHanNRdlk5UnV4V0E3S0VRMk96Szhrd1BHUW5XSzJyRk5WVUg5NWRR?oc=5",
+      "detail": "iNFOnews.ca"
     },
     {
       "source": "gnews",
-      "title": "Pedestrian and cycling paths now open on both sides of new stal̕əw̓asəm/Riverview Bridge",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQa0ZtSGNLTnRMRjNPSXJ0ZTlycU5FRXRCNmN6dFF2dWE0NFdSMFFNOFRCdmlyb09iZDRWZmJyWkRhZFcxTW5nc2NwdVBqZFlqdEZ4UUE5dmdLbGVQZGdaRFpnTGdsVS1WQ2tHTVlJb3RFTjdNZHBiN2FFSzh4UnhSLURncmw3cm5JS1Qyalp2eDJTTWM?oc=5",
+      "title": "A 24/7 fitness centre 'with a view' is coming to bustling New Westminster waterfront",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAzclhCNFRST2c2LTByVjBKR21ua0NvY3QtaEtVSDJUZU53dUZNV2JaQzNZUGQwTkE4YlF6bEJ2TVZEWDJQMDRLVm1JenZrUXpKSVRjbS1Eb0lfRFc2eEIxZFpLclRsdw?oc=5",
       "detail": "Daily Hive"
-    },
-    {
-      "source": "gnews",
-      "title": "New West residents to council: Standing committees can’t replace community advisory assembly",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZ09GMDg2X3QtOS1sT0t6S2cyT0s4ckpaZjgwNzFVT3ZERTRZTTB2V3E2T1dUZ3RXRGxVazdIemFqcmpvY1FrU2swV2NOalQ3dE1aV1BZXzdleU90ckd2Z2lnVTg1ZFNrZXRmOTBtUkJwbzFjYW93WnNKOG05Nk5HbnBQTXZrUGkwcDhyUHpDS3hPbEpNRVNpSGJ2YnQ2Q1dVUVg2ejRfREllbkd6Yy1XWjhYRGhwYnVSaHc?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "Letter: Prioritize the needs of drivers. Keep bike lanes in New West",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdTVPY0U2aWVsZVBQMERYQjV5T0ZFenp3Y05OYVdsR1k2aDEySHVtWDlSbEw3YkhfcXA5WFhGTll5b3JPUHl4dVl0Yy1yQ0J0Wi15dy1JWlZYZU9rTkZNOXdZbTYzTGR6MW5KQVNlLWRCdC05OUNjQUV1cVh5LVY5c2VKejBwVFZXdVJMdEdQMGV6MFdFYlpoY2F3?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "Metro Vancouver transit shutdown likely a case of 'swatting,' police say",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMkxjVWVhOG5TNmZCS1hnZTNoS0U5aC11NFNGWm5WUWx3cllNcEVFOXo0WE44VUc0UlFpYk1naldqZHNaMm92QlRGeGtDSVR3enVWZUQtU2Z5dkptMHBqZzJHVUZaRlNDVlVGd1Jwd0pseFhyaFdlM3BjNnJUcVRNaG9wUUY?oc=5",
-      "detail": "Yahoo News Canada"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid02RHwMQJKUCKbcMA795qZxBFTpo7AvsYVtZcnRAnB5HetChNNFTpLBc7cxCxkJYiyDl",
-      "detail": "[strong] 100 Day Action Plan is making progress! Kudos to our Mayor and Council and staff for tracking this and reporting out to the public. — links to http://newwestcity.ca/council"
-    },
-    {
-      "source": "facebook",
-      "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid022nDpbCi2cEFU47XjzBCDTtwm2YbGDeLnc4Xgko9SecujJPjCrdEux6kWUffcFgKel",
-      "detail": "[activity] The CPKC Holiday Train rolled through Metro Vancouver on Sunday, stopping in Port Moody before finishing its Canadian tour in Port Coquitlam, the final stop on a 32-day journey that began in Montreal  — links to https://www.youtube.com/watch?v=xnZdb9BbXcI"
     }
   ]
 }
