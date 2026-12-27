@@ -1,5 +1,5 @@
 {
-  "sweepDate": "2026-12-26",
+  "sweepDate": "2026-12-27",
   "signals": [
     {
       "source": "notice",
@@ -13,9 +13,21 @@
     },
     {
       "source": "gnews",
+      "title": "New Westminster to scrap some bike lanes and focus on pedestrians",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRmVsNHlmamJrTlRhYjgxekNHX05JOU1nQ285Z2poLVh5UllTOFZyNFNLWVc3YmpSdXFTRF9qTHFjT2kzQzBsc1F4S0V0cTBTUUdUU3ZBVmo1NmNiTmZoUVczMzNOaFM2Sm5ZRmRnYmZnR3pIaGdOazdRYjk0dU5HOXIwNU5pZVdVTVdTTGxMbTVMdHVXRHlGTQ?oc=5",
+      "detail": "Freshet News"
+    },
+    {
+      "source": "gnews",
       "title": "Pedestrian killed after being struck by vehicle in New Westminster, B.C.",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ0g4cWpIa1RMTkNwaXVfeU4tYW51UVY3Vmc5dVpPaVhEYTdHTDBhX1RQWVVqa3ZFM1VwSlV5MVdyanZ4bXFNWndnWmRUNmZTejdKQWJYRXY0WEZmQTVrR1VEM2IwTUNwWTM2TndKRFJCbWNDcU9ZTmdIeWs1OWt2eGRCRWtKblBrcXJEOVAzeV85RVRSUXJZcDFXSEl5UUFyd0l6YWlR?oc=5",
-      "detail": "CKPG Today"
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQ2FKMUdrdzY1bFlZNDk2Wm9JVTVGLWRfQzd5bVpOQWp5T0FJVGp1UXhlSnVKcnlPWnJOcmZSeEw3RU16eTN3SUJ4Ym8tWFI3ekZxTDU1c3ZsTmFOQjBaclJ1SThfaDdVM0M2bWZESlJJdmJ1MUpNRFRjS0lYWlZJVEpSWFVQNjQwSVlxM2RIb3E0U0t3dmZrX21KaUNXcFoyVTFIcWIxc0FydlU?oc=5",
+      "detail": "Vernon Matters"
+    },
+    {
+      "source": "gnews",
+      "title": "New Westminster Schools To Seek Provincewide AI Policy For B.C. Classrooms",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVWpBcGJMeDZGcWJSZnBCenVoVF9xWXpYR25ycTRjelZtaUhYUWhfRlRMbDZhRi03TUlNZzI5eFA2bWt5eDdRNENDeGVHYXlBMjJTcDRlQllXd0NwZTRQd2RoXzlPWGRCaDRIQjQzN3RPcDY4SEg3enAxZmlickZNSEhCWFlyLXR0UTJ4QzVrTnJMUldfQnNLdlhOVHFwQTBvcEUyOXBHWDkxa0k?oc=5",
+      "detail": "About Chromebooks"
     }
   ]
 }
