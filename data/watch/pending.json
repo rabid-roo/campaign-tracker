@@ -1,52 +1,35 @@
 {
-  "sweepDate": "2026-12-29",
+  "sweepDate": "2026-12-30",
   "signals": [
     {
-      "source": "meeting",
-      "title": "Council Meeting — 2027-02-08",
-      "url": "https://pub-newwestcity.escribemeetings.com/Meeting.aspx?Agenda=Agenda&Id=2b88dbbe-9f8f-404f-868e-4566e482785d&lang=English",
-      "detail": "no agenda yet"
-    },
-    {
-      "source": "meeting",
-      "title": "Finance and Budget Accountability Standing Committee — 2027-01-07",
-      "url": "https://pub-newwestcity.escribemeetings.com/Meeting.aspx?Agenda=Agenda&Id=2fe9d973-2380-4311-8df5-c2f42fb7ee77&lang=English",
-      "detail": "no agenda yet"
-    },
-    {
-      "source": "freshet",
-      "title": "New Westminster Schools preparing for 2027–2028 budget",
-      "url": "https://www.freshetnews.ca/new-westminster-schools-preparing-for-2027-2028-budget"
+      "source": "agenda",
+      "title": "Community Heritage Commission — 2027-01-06",
+      "url": "https://pub-newwestcity.escribemeetings.com/Meeting.aspx?Agenda=Agenda&Id=b711dfbe-3fe1-4b64-9348-62736144192f&lang=English",
+      "detail": "agenda posted"
     },
     {
       "source": "gnews",
-      "title": "Pedestrian killed after being struck by vehicle in New Westminster, B.C.",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ0g4cWpIa1RMTkNwaXVfeU4tYW51UVY3Vmc5dVpPaVhEYTdHTDBhX1RQWVVqa3ZFM1VwSlV5MVdyanZ4bXFNWndnWmRUNmZTejdKQWJYRXY0WEZmQTVrR1VEM2IwTUNwWTM2TndKRFJCbWNDcU9ZTmdIeWs1OWt2eGRCRWtKblBrcXJEOVAzeV85RVRSUXJZcDFXSEl5UUFyd0l6YWlR?oc=5",
-      "detail": "CKPG Today"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster Schools preparing for 2027–2028 budget",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOYmJCdmJPNU1YODl5YmU4Q0RPSlFCNGZVMUFFdmlXUDRnSWZVTE41SjlQc1dIYkk4TTAyVDZkNkI3RWxkTngxeEpQcER0c3NYa1RXREY1Sko1YW5tQ183MTdYbENGaU9fT3p6aTF5SWxSNDhSTUNtRUM1Z0ZPQ194Wk1USU8zdVdzaUE?oc=5",
+      "title": "New Westminster to scrap some bike lanes and focus on pedestrians",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRmVsNHlmamJrTlRhYjgxekNHX05JOU1nQ285Z2poLVh5UllTOFZyNFNLWVc3YmpSdXFTRF9qTHFjT2kzQzBsc1F4S0V0cTBTUUdUU3ZBVmo1NmNiTmZoUVczMzNOaFM2Sm5ZRmRnYmZnR3pIaGdOazdRYjk0dU5HOXIwNU5pZVdVTVdTTGxMbTVMdHVXRHlGTQ?oc=5",
       "detail": "Freshet News"
     },
     {
       "source": "gnews",
-      "title": "Metro Vancouver transit shutdown likely a case of ‘swatting,’ police say",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUDhXTzFtaWY0V08zTldrdVVSRGZ5MnEtckxQQnlsS1UxSG52U0swdjc2NDFYUXZHOFZCdldfUjdiMlRFTWpSVTExTm93SHRYZ20zczFZcnY5MGtWN2VMdDZ1Qm1YUHFNUUtjaVgxazZXSUJHV3p6TlFkdjRubGRrSk9ScU9xdHNsRzlweGd3RUpQU1FxZnFSRTBvVnFjd1c2ekdYMzBR?oc=5",
-      "detail": "650 CKOM"
+      "title": "New Westminster mayor questions approval process for drug inhalation booths",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNDRtT2dXUnE1WFNPSkdKVmk2QlY0OFVEOC1RZ2ZLeWp1LTdsN3RjTTJuamNCX3pvY25qVlNISmF5T0lSeXQ0em03TWhpUUlDRldWTVdyOUlRY1A5dGdrYllYbzNGRkRHOWNNV05iaEQ1ZlNVRWNGT0xKSDVZV3ZMUjVoaFA0emlLX2p4VWhB?oc=5",
+      "detail": "Yahoo News Canada"
     },
     {
       "source": "gnews",
-      "title": "Metro Vancouver transit shutdown likely a case of ‘swatting,’ police say",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSFRPUmlRZlp0aGp2cmlHMWp0S01SUDg0ZzVFNE9Cb0hMaWI3MUtRcXFSUUp1Nlk5dTkyOUVvdVphYmdqT1dJREdGWV9XcFNCWUdZdlZBVncwLUFjbm5rdFA5TWRXNnhpVl9hVWhlSnRrUEFwTy1mR21vaWdfbm5fRGMzU1Nza1d0V0duTDdYTWNhd0otdlo3NkJteDZiU3FDR2drYjRB?oc=5",
-      "detail": "CKPG Today"
+      "title": "Metro Vancouver transit shutdown likely a case of 'swatting,' police say",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMkxjVWVhOG5TNmZCS1hnZTNoS0U5aC11NFNGWm5WUWx3cllNcEVFOXo0WE44VUc0UlFpYk1naldqZHNaMm92QlRGeGtDSVR3enVWZUQtU2Z5dkptMHBqZzJHVUZaRlNDVlVGd1Jwd0pseFhyaFdlM3BjNnJUcVRNaG9wUUY?oc=5",
+      "detail": "Yahoo News Canada"
     },
     {
-      "source": "gnews",
-      "title": "85-year-old pedestrian seriously injured in Burnaby e-bike crash: police",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPazdNSWpTREFwYWIySnJHM1pnNElpeEt1VktmNjJ3YlkzNmpNNEFCZ21PQk8zYUZaYmpMMUpOWEFRRnA4STFQOWJKOE1ISnBoV2NxYW1oUkJyQ3M1aVV2aFFwbTBwZzBXTDUtN0RBOHI3eW93VGVNaExscEFUSnJpWG15YWRHaFRYV3hFR21mUWlGdDN6cWpjNjhuQllNbTFk?oc=5",
-      "detail": "Freshet News"
+      "source": "facebook",
+      "title": "New NWP Facebook post",
+      "url": "https://www.facebook.com/nwprogress/posts/pfbid07ReZnkwCimPcbLy4oynNwKA14Bw1Tggxq5vxWWggK4JX5jEpUQXYqnavc2eTDGbil",
+      "detail": "[activity] links to https://www.newwestcity.ca/collectionschedule"
     }
   ]
 }
