@@ -1,35 +1,17 @@
 {
-  "sweepDate": "2026-12-30",
+  "sweepDate": "2026-12-31",
   "signals": [
     {
-      "source": "agenda",
-      "title": "Community Heritage Commission — 2027-01-06",
-      "url": "https://pub-newwestcity.escribemeetings.com/Meeting.aspx?Agenda=Agenda&Id=b711dfbe-3fe1-4b64-9348-62736144192f&lang=English",
-      "detail": "agenda posted"
-    },
-    {
       "source": "gnews",
-      "title": "New Westminster to scrap some bike lanes and focus on pedestrians",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRmVsNHlmamJrTlRhYjgxekNHX05JOU1nQ285Z2poLVh5UllTOFZyNFNLWVc3YmpSdXFTRF9qTHFjT2kzQzBsc1F4S0V0cTBTUUdUU3ZBVmo1NmNiTmZoUVczMzNOaFM2Sm5ZRmRnYmZnR3pIaGdOazdRYjk0dU5HOXIwNU5pZVdVTVdTTGxMbTVMdHVXRHlGTQ?oc=5",
-      "detail": "Freshet News"
-    },
-    {
-      "source": "gnews",
-      "title": "New Westminster mayor questions approval process for drug inhalation booths",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNDRtT2dXUnE1WFNPSkdKVmk2QlY0OFVEOC1RZ2ZLeWp1LTdsN3RjTTJuamNCX3pvY25qVlNISmF5T0lSeXQ0em03TWhpUUlDRldWTVdyOUlRY1A5dGdrYllYbzNGRkRHOWNNV05iaEQ1ZlNVRWNGT0xKSDVZV3ZMUjVoaFA0emlLX2p4VWhB?oc=5",
-      "detail": "Yahoo News Canada"
-    },
-    {
-      "source": "gnews",
-      "title": "Metro Vancouver transit shutdown likely a case of 'swatting,' police say",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMkxjVWVhOG5TNmZCS1hnZTNoS0U5aC11NFNGWm5WUWx3cllNcEVFOXo0WE44VUc0UlFpYk1naldqZHNaMm92QlRGeGtDSVR3enVWZUQtU2Z5dkptMHBqZzJHVUZaRlNDVlVGd1Jwd0pseFhyaFdlM3BjNnJUcVRNaG9wUUY?oc=5",
+      "title": "Questions mount over approval and funding of New Westminster drug inhalation booths",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNeEpfcGxLaC1WWlQ4SHhhckhSZnRrVUF1WUlCdTNmVnJ5QTFQMzZDQUljdE83bkpQOFFmSnhMeldXYm9IWldESFphYkZ5ZmxSdlo1WVkxSmlwaHhlTTY4TWZ4amdDN2pfUXRsM04zRVBkNldUUzJyM0g2RF9sSTJpNVo0dG0?oc=5",
       "detail": "Yahoo News Canada"
     },
     {
       "source": "facebook",
       "title": "New NWP Facebook post",
-      "url": "https://www.facebook.com/nwprogress/posts/pfbid07ReZnkwCimPcbLy4oynNwKA14Bw1Tggxq5vxWWggK4JX5jEpUQXYqnavc2eTDGbil",
-      "detail": "[activity] links to https://www.newwestcity.ca/collectionschedule"
+      "url": "https://www.facebook.com/nwprogress/posts/pfbid0QFSYaq8bYctBrv1dLb6Rj5wmc1xtsWYkmUpB2S6noBf9vinEznVmTBmdWBAME3EHl",
+      "detail": "[activity] Medal day yesterday at Queen's Park Arena, with Mayor Daniel Fontaine rinkside announcing all day as the Herb House and Al Hughes tournaments wrapped up.\n\nNew Westminster headed into the final day str"
     }
   ]
 }
